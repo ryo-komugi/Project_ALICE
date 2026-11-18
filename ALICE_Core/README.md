@@ -116,7 +116,7 @@ systemd から使う場合は、`ExecStart` にこのスクリプトの絶対パ
 | :--- | :--- |
 | Domain | `project-alice.net` |
 | Subdomain | 空欄 |
-| Path | `^/(rabbit-hole|noel|kureha)(/.*)?$` |
+| Path | `^/(rabbit-hole|noel|kureha|echo)(/.*)?$` |
 | Service URL | `http://127.0.0.1:8000` |
 
 Path は `/rabbit-hole`・`/noel`・`/kureha` とそれぞれの配下に一致させ、`/admin` や `/share` 等をこの公開アプリルートから除外します。Cloudflare は Path を除去・書き換えずに転送するため、Core は要求パスをそのまま受け取ります。既存の apex ルートや LINE Webhook 用ルートがある場合は維持し、ブラウザー画面の転送先も同じ Core (`127.0.0.1:8000`) に揃えます。Cloudflare Access アプリケーションは作成せず、Noel と議事録生成ナビゲーターは匿名利用の方針です。`admin.project-alice.net` の管理アクセス設定は従来通り維持します。
@@ -226,6 +226,10 @@ Noel のブラウザー画面は `https://project-alice.net/noel`（ソース: `
 | `GET /noel/api/jobs/{job_id}/transcript` | 所有 Job の Whisper 文字起こし結果 (`transcript/transcript.txt`) を返す。未生成の場合は 409。 |
 
 Job の `user_id` は署名済みセッション Cookie から導出し、Cookie 値そのものは応答に含めません。各取得時に所有者を照合します。1 セッション 1 件、Noel 全体で実行中・待機中合計 2 件、送信元 IP あたり 15 分で 5 回までに制限します。Uvicorn が信頼する proxy header 送信元は既定で loopback のみです。Cloudflared は同一ホストから loopback に接続させ、Cloudflare 側も Noel のホスト名を Tunnel 経由だけで公開してください。異なる接続元では `ALICE_CORE_TRUSTED_PROXY_IPS` を設定します。
+
+### Echo（匿名の公開投書箱）
+
+Rabbit-HoleのEchoブロックから `/echo` にアクセスできます。アカウントなしで、誰でも100文字までの投書を投稿し、公開投稿の一覧・本文検索を利用できます。管理者向けのカテゴリ管理は `/admin/feedback` に残しています。以前の非公開投稿は公開一覧に表示しません。公開ルートには `/echo` 配下も含めてください。保存先・AI設定・匿名性・連投制限の詳細は [ALICE_Feedback/README.md](../ALICE_Feedback/README.md) を参照してください。
 
 Kureha はNoelの文字起こし画面とは別の `/kureha/api` を利用します。共通のジョブ処理を呼び出しますが、KurehaからのAPI応答URLも `/kureha/api` 配下になります。
 
