@@ -1,7 +1,7 @@
 {
   "name": "Echo",
-  "description": "みんなの声が見える、匿名の公開投書箱。100文字でALICEへの想いを届けます。",
+  "description": "みんなの声が見える、匿名の公開投書箱。400文字でALICEへの想いを届けます。",
   "path": "/echo",
   "order": 30,
-  "image": "/echo/assets/mailbox.svg"
+  "image": "/echo/assets/ai_character_echo.png"
 }

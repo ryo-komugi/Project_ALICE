@@ -1,6 +1,8 @@
 """Anonymous public timeline and optional administrative feedback tools."""
 import asyncio
 import json
+import hmac
+import os
 import subprocess
 import sys
 import threading
@@ -32,7 +34,7 @@ def classify_message(message_id, body):
         _classifier_slots.release()
 
 
-async def read_body(request):
+async def read_body(request, max_bytes=8192):
     origin = request.headers.get("origin")
     if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
         raise HTTPException(403, "この画面から送信し直してください。")
@@ -43,7 +45,7 @@ async def read_body(request):
     data = bytearray()
     async for chunk in request.stream():
         data.extend(chunk)
-        if len(data) > 8192:
+        if len(data) > max_bytes:
             raise HTTPException(413, "入力が長すぎます。")
     try:
         body = json.loads(data)
@@ -58,19 +60,16 @@ async def read_body(request):
 async def submit_feedback(request: Request, background_tasks: BackgroundTasks):
     data = await read_body(request)
     body = data.get("message")
-    if not isinstance(body, str) or not 1 <= len(body.strip()) <= 100:
-        raise HTTPException(422, "メッセージは1〜100文字で入力してください。")
+    if not isinstance(body, str) or not 1 <= len(body.strip()) <= 400:
+        raise HTTPException(422, "メッセージは1〜400文字で入力してください。")
     body = body.strip()
     key = data.get("request_key")
     try:
         key = str(UUID(key))
     except (ValueError, TypeError, AttributeError):
         raise HTTPException(422, "送信情報が無効です。画面を開き直してください。")
-    client_ip = request.client.host if request.client else "unknown"
     try:
-        message_id, created = await asyncio.to_thread(repository.submit, body, key, client_ip, True)
-    except OverflowError as error:
-        raise HTTPException(429, str(error), headers={"Retry-After": "600"})
+        message_id, created = await asyncio.to_thread(repository.submit, body, key, is_public=True)
     except ValueError as error:
         raise HTTPException(409, str(error))
     if created:
@@ -79,8 +78,33 @@ async def submit_feedback(request: Request, background_tasks: BackgroundTasks):
 
 
 @router.get("/echo/api/messages")
-def public_feedback(q: str = Query("", max_length=100), page: int = Query(1, ge=1, le=100000)):
+def public_feedback(q: str = Query("", max_length=400), page: int = Query(1, ge=1, le=100000)):
     return JSONResponse(repository.public_messages(q, page), headers={"Cache-Control": "no-store"})
+
+
+def verify_delete_pin(data):
+    expected = os.environ.get("ECHO_DELETE_PIN", "0000")
+    pin = data.get("pin")
+    if not expected or not isinstance(pin, str) or not hmac.compare_digest(pin.encode(), expected.encode()):
+        raise HTTPException(403, "暗証番号が違います。")
+
+
+@router.post("/echo/api/moderation/open")
+async def open_deletion_mode(request: Request):
+    verify_delete_pin(await read_body(request))
+    rows = await asyncio.to_thread(repository.deletion_candidates)
+    return JSONResponse({"messages": rows}, headers={"Cache-Control": "no-store"})
+
+
+@router.post("/echo/api/moderation/delete")
+async def delete_selection(request: Request):
+    data = await read_body(request, max_bytes=8 * 1024 * 1024)
+    verify_delete_pin(data)
+    ids = data.get("ids")
+    if not isinstance(ids, list) or not ids or not all(type(i) is int and 0 < i < 2**63 for i in ids):
+        raise HTTPException(422, "削除する投稿を選択してください。")
+    deleted = await asyncio.to_thread(repository.delete_public_messages, ids)
+    return {"deleted": deleted}
 
 
 @router.get("/admin/feedback", include_in_schema=False)

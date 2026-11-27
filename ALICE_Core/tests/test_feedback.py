@@ -69,23 +69,24 @@ def request(path, data=None, method='GET', headers=None, host='admin.example.tes
         loop.close()
 
 
-def test_submit_validation_duplicates_rate_limit(inbox, monkeypatch):
+def test_submit_validation_and_duplicates(inbox, monkeypatch):
     monkeypatch.setattr(feedback, 'classify_message', lambda *args: None)
-    for body in ['', '  ', 'a' * 101]:
+    for body in ['', '  ', 'a' * 401]:
         assert request('/echo/api/messages', {'message': body, 'request_key': str(uuid4())}, 'POST')[0] == 422
     data = {'message': '検索が使いやすい', 'request_key': str(uuid4())}
     assert request('/echo/api/messages', data, 'POST')[0] == 201
     assert request('/echo/api/messages', data, 'POST')[0] == 201
     assert repository.list_messages()['total'] == 1
     assert request('/echo/api/messages', {**data, 'message': '別の内容'}, 'POST')[0] == 409
-    assert request('/echo/api/messages', {**data, 'request_key': str(uuid4())}, 'POST')[0] == 429
+    assert request('/echo/api/messages', {**data, 'request_key': str(uuid4())}, 'POST')[0] == 201
+    assert repository.public_messages()['total'] == 2
     assert request('/echo/api/messages', data, 'POST', {'origin': 'https://evil.example'})[0] == 403
     assert request('/echo/api/messages', {'message': 'あ' * 5000}, 'POST')[0] == 413
 
 
 def test_search_and_manual_category(inbox):
-    first, _ = repository.submit('不具合 100% <script>alert(1)</script>', str(uuid4()), 'first')
-    repository.submit('感想です', str(uuid4()), 'second')
+    first, _ = repository.submit('不具合 100% <script>alert(1)</script>', str(uuid4()))
+    repository.submit('感想です', str(uuid4()))
     assert repository.list_messages('%')['total'] == 1
     assert repository.list_messages('不具合')['messages'][0]['id'] == first
     assert request(f'/admin/api/feedback/{first}/category', {'category': '不具合報告'}, 'PATCH', client='127.0.0.1')[0] == 200
@@ -110,19 +111,19 @@ def test_admin_endpoints_reject_public_users(inbox):
 
 def test_public_timeline_search_and_unicode_limit(inbox, monkeypatch):
     monkeypatch.setattr(feedback, 'classify_message', lambda *args: None)
-    repository.submit('以前の非公開メッセージ', str(uuid4()), 'legacy')
-    for index, body in enumerate(['Echoの検索が便利', '100%の感想', '😀' * 100]):
+    repository.submit('以前の非公開メッセージ', str(uuid4()))
+    for index, body in enumerate(['Echoの検索が便利', '100%の感想', '😀' * 400]):
         assert request('/echo/api/messages', {'message': body, 'request_key': str(uuid4())},
                        'POST', host='project-alice.net', client=f'203.0.113.{index+1}')[0] == 201
     status, raw = request('/echo/api/messages', host='project-alice.net')
     data = json.loads(raw)
     assert status == 200 and data['total'] == 3
-    assert data['messages'][0]['body'] == '😀' * 100
+    assert data['messages'][0]['body'] == '😀' * 400
     assert all(set(row) == {'body', 'created_at'} for row in data['messages'])
     assert repository.public_messages('非公開')['total'] == 0
     assert repository.public_messages('echo')['total'] == 1
     assert repository.public_messages('%')['total'] == 1
-    assert request('/echo/api/messages', {'message': '😀' * 101, 'request_key': str(uuid4())}, 'POST')[0] == 422
+    assert request('/echo/api/messages', {'message': '😀' * 401, 'request_key': str(uuid4())}, 'POST')[0] == 422
     assert request('/echo/api/messages?page=0')[0] == 422
 
 
@@ -136,7 +137,7 @@ def test_legacy_database_stays_private(inbox):
         db.execute("INSERT INTO messages (body, created_at, request_key) VALUES ('private original', 1, ?)", (str(uuid4()),))
     assert repository.public_messages()['total'] == 0
     assert repository.list_messages()['total'] == 1
-    repository.submit('new public', str(uuid4()), 'new', True)
+    repository.submit('new public', str(uuid4()), is_public=True)
     assert repository.public_messages()['total'] == 1
 
 
@@ -150,7 +151,7 @@ def test_public_pagination(inbox):
 
 
 def test_ai_failure_and_success(inbox, monkeypatch):
-    mid, _ = repository.submit('改善してほしい', str(uuid4()), 'test')
+    mid, _ = repository.submit('改善してほしい', str(uuid4()))
     def fail(*args, **kwargs):
         raise subprocess.TimeoutExpired('classifier', 45)
     monkeypatch.setattr(feedback.subprocess, 'run', fail)
@@ -161,13 +162,44 @@ def test_ai_failure_and_success(inbox, monkeypatch):
     assert repository.list_messages(category='機能要望')['total'] == 1
 
 
-def test_rate_limit_expiry_and_restart_persistence(inbox, monkeypatch):
+def test_unlimited_consecutive_posts_are_public(inbox, monkeypatch):
+    monkeypatch.setattr(feedback, 'classify_message', lambda *args: None)
     monkeypatch.setattr(repository.time, 'time', lambda: 1000)
-    repository.submit('one', str(uuid4()), 'same')
-    with pytest.raises(OverflowError):
-        repository.submit('two', str(uuid4()), 'same')
-    monkeypatch.setattr(repository.time, 'time', lambda: 1601)
-    repository.submit('two', str(uuid4()), 'same')
+    # Old rate-limit records must not block submissions after upgrading.
     with repository.database() as db:
-        assert db.execute('SELECT count(*) FROM rate_events').fetchone()[0] == 1
-    assert repository.list_messages()['total'] == 2
+        db.execute('CREATE TABLE rate_events (fingerprint TEXT, created_at REAL)')
+        db.executemany('INSERT INTO rate_events VALUES (?, ?)', [('old', 1000)] * 3)
+    for number in range(10):
+        data = {'message': f'連続投稿 {number}', 'request_key': str(uuid4())}
+        assert request('/echo/api/messages', data, 'POST')[0] == 201
+        assert repository.public_messages()['total'] == number + 1
+    status, raw = request('/echo/api/messages')
+    data = json.loads(raw)
+    assert status == 200 and data['total'] == 10
+    assert [row['body'] for row in data['messages']] == [f'連続投稿 {n}' for n in reversed(range(10))]
+
+
+def test_pin_confirmed_deletion_of_public_selection(inbox, monkeypatch):
+    monkeypatch.delenv('ECHO_DELETE_PIN', raising=False)
+    key = str(uuid4())
+    first, _ = repository.submit('消す投書', key, is_public=True)
+    private, _ = repository.submit('以前の非公開投稿', str(uuid4()))
+    root = '/echo/api/moderation/'
+    assert request(root + 'open', {'pin': '9999'}, 'POST')[0] == 403
+    status, raw = request(root + 'open', {'pin': '0000'}, 'POST')
+    assert status == 200 and [item['id'] for item in json.loads(raw)['messages']] == [first]
+    repository.submit('確認中の新着', str(uuid4()), is_public=True)
+    selection = {'pin': '0000', 'ids': [first, private]}
+    assert request(root + 'delete', {'ids': [first]}, 'POST')[0] == 403
+    assert request(root + 'delete', selection, 'POST', {'origin':'https://other.test'})[0] == 403
+    status, raw = request(root + 'delete', selection, 'POST')
+    assert status == 200 and json.loads(raw)['deleted'] == 1
+    assert repository.list_messages('消す投書')['total'] == 0
+    assert repository.list_messages('以前の非公開投稿')['total'] == 1
+    assert repository.public_messages()['total'] == 1
+    assert json.loads(request(root + 'delete', selection, 'POST')[1])['deleted'] == 0
+    with pytest.raises(ValueError):
+        repository.submit('消す投書', key, is_public=True)
+    monkeypatch.setenv('ECHO_DELETE_PIN', '4567')
+    assert request(root + 'open', {'pin': '0000'}, 'POST')[0] == 403
+    assert request(root + 'open', {'pin': '4567'}, 'POST')[0] == 200
