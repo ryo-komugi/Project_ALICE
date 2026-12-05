@@ -545,6 +545,34 @@
         .td-day { padding: 0; }
         .td-day.is-today { background: rgba(56, 189, 248, 0.08); }
         .td-day.is-wknd { background: rgba(15, 23, 42, 0.45); }
+        .td-day.is-holiday { background: rgba(127, 29, 29, 0.16); }
+        .th-day.is-holiday { background: rgba(127, 29, 29, 0.24); }
+        .holiday-tag {
+            display: inline-block;
+            margin-top: 2px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(244, 63, 94, 0.22);
+            border: 1px solid rgba(251, 113, 133, 0.42);
+            color: #fda4af;
+            font-size: 9px;
+            font-weight: 700;
+            max-width: 96px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .workday-pill {
+            display: inline-block;
+            margin-top: 2px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+            font-size: 9px;
+            font-weight: 700;
+        }
 
         .cell-btn {
             width: 100%;
@@ -613,6 +641,8 @@
         .cal-cell.other-month { opacity: 0.42; background: rgba(2, 6, 23, 0.5); }
         .cal-cell.is-today { background: rgba(56, 189, 248, 0.1); }
         .cal-cell.is-wknd { background: rgba(15, 23, 42, 0.35); }
+        .cal-cell.is-holiday { background: rgba(127, 29, 29, 0.16); }
+        .cal-cell.is-special-workday { background: rgba(16, 185, 129, 0.08); }
 
         .cal-day-top {
             display: flex;
@@ -660,6 +690,7 @@
         .st-outing   { background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
         .st-vacation { background: rgba(244, 114, 182, 0.18); border: 1px solid rgba(244, 114, 182, 0.48); color: #f9a8d4; }
         .st-half     { background: rgba(192, 132, 252, 0.18); border: 1px solid rgba(192, 132, 252, 0.48); color: #d8b4fe; }
+        .st-holiday-work { background: rgba(234, 179, 8, 0.20); border: 1px solid rgba(250, 204, 21, 0.55); color: #fde047; }
         .st-free     { background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(148, 163, 184, 0.45); color: #e2e8f0; }
 
         .legend-row {
@@ -680,7 +711,7 @@
         .quick-palette {
             position: fixed;
             z-index: 500;
-            width: 296px;
+            width: min(336px, calc(100vw - 20px));
             background: rgba(15, 23, 42, 0.98);
             border: 1px solid rgba(148, 163, 184, 0.4);
             border-radius: 12px;
@@ -758,10 +789,113 @@
             font-family: inherit;
         }
         .p-input:focus { border-color: #38bdf8; }
+        .p-input[type="date"] {
+            color-scheme: dark;
+            padding: 5px 6px;
+            font-size: 11.5px;
+        }
+
+        .palette-range-box {
+            margin-bottom: 9px;
+            padding: 8px 9px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.52);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .palette-range-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .palette-range-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.03em;
+        }
+
+        .palette-range-summary {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #7dd3fc;
+        }
+        .palette-range-summary.warn {
+            color: #fca5a5;
+        }
+
+        .palette-range-dates {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 5px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .palette-range-sep {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .palette-range-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .palette-presets {
+            display: inline-flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .palette-preset-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .palette-preset-btn:hover {
+            border-color: #38bdf8;
+            color: #fff;
+        }
+        .palette-preset-btn.active {
+            background: rgba(14, 165, 233, 0.24);
+            border-color: rgba(56, 189, 248, 0.7);
+            color: #e0f2fe;
+        }
+
+        .palette-skip-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10.5px;
+            color: #cbd5e1;
+            cursor: pointer;
+            user-select: none;
+        }
+        .palette-skip-check.muted {
+            opacity: 0.5;
+        }
+        .palette-skip-check input {
+            accent-color: #38bdf8;
+            cursor: pointer;
+            margin: 0;
+        }
 
         .palette-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 6px;
         }
 
@@ -817,7 +951,7 @@
         .modal-overlay.open { display: flex; }
 
         .modal-dialog {
-            width: min(580px, 100%);
+            width: min(640px, 100%);
             max-height: 90vh;
             overflow-y: auto;
             background: rgba(15, 23, 42, 0.97);
@@ -859,12 +993,480 @@
             margin-bottom: 5px;
         }
 
+        .member-edit-box {
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.42);
+            overflow: hidden;
+        }
+
+        .member-edit-scroll {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .member-edit-header,
         .member-edit-row {
             display: grid;
-            grid-template-columns: 76px 1.2fr 1fr 0.75fr auto;
+            grid-template-columns: 88px 1.25fr 1fr 0.8fr 88px;
             gap: 6px;
             align-items: center;
-            margin-bottom: 6px;
+        }
+
+        .member-edit-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 8px 10px;
+            background: rgba(30, 41, 59, 0.96);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.26);
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.04em;
+        }
+
+        .member-edit-header .col-actions {
+            text-align: center;
+        }
+
+        .member-edit-row {
+            padding: 7px 10px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .member-edit-row:last-child {
+            border-bottom: none;
+        }
+
+        .member-field {
+            display: block;
+            min-width: 0;
+        }
+
+        .member-field-label {
+            display: none;
+            font-size: 10px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 3px;
+        }
+
+        .member-row-actions {
+            display: inline-flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .member-row-actions .mini-icon-btn {
+            width: 26px;
+            padding: 5px 0;
+            text-align: center;
+        }
+
+        .member-edit-empty {
+            padding: 20px 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .member-count-badge {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #7dd3fc;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .member-io-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .member-io-group {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-icon-btn.accent {
+            background: rgba(14, 165, 233, 0.18);
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #e0f2fe;
+            font-weight: 600;
+        }
+        .mini-icon-btn.accent:hover {
+            background: rgba(14, 165, 233, 0.32);
+            border-color: #38bdf8;
+            color: #fff;
+        }
+
+        .import-notice {
+            display: none;
+            margin-bottom: 8px;
+            padding: 9px 11px;
+            border-radius: 9px;
+            font-size: 11.5px;
+            line-height: 1.55;
+        }
+        .import-notice.show { display: block; }
+        .import-notice.ok {
+            background: rgba(14, 165, 233, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            color: #e0f2fe;
+        }
+        .import-notice.error {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+        }
+        .import-notice-sub {
+            margin-top: 3px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .import-notice-warn {
+            margin-top: 4px;
+            padding-left: 16px;
+            font-size: 11px;
+            color: #fde68a;
+        }
+
+        #settingsModal .modal-dialog {
+            width: min(900px, 100%);
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 10px 18px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            background: rgba(2, 6, 23, 0.35);
+        }
+
+        .modal-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: none;
+            color: #94a3b8;
+            padding: 8px 14px;
+            border-radius: 8px 8px 0 0;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.14s ease;
+        }
+        .modal-tab-btn:hover { color: #e2e8f0; }
+        .modal-tab-btn.active {
+            background: rgba(15, 23, 42, 0.98);
+            border-color: rgba(148, 163, 184, 0.28);
+            color: #7dd3fc;
+            margin-bottom: -1px;
+            padding-bottom: 9px;
+        }
+
+        .modal-tab-pane { display: none; }
+        .modal-tab-pane.active { display: flex; flex-direction: column; gap: 12px; }
+
+        /* 会社休日・AI読取UI */
+        .cal-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cal-mode-toggle {
+            display: inline-flex;
+            background: rgba(2, 6, 23, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 8px;
+            padding: 2px;
+        }
+        .cal-mode-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .cal-mode-btn.active {
+            background: rgba(14, 165, 233, 0.25);
+            color: #e0f2fe;
+        }
+
+        .cal-year-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cal-year-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f8fafc;
+            min-width: 128px;
+            text-align: center;
+        }
+
+        .cal-count-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            color: #fecdd3;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .ocr-box {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ocr-box-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #bae6fd;
+        }
+
+        .ocr-cap-badge {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+        }
+
+        .ocr-dropzone {
+            border: 1.5px dashed rgba(148, 163, 184, 0.42);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            background: rgba(2, 6, 23, 0.45);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ocr-dropzone:hover, .ocr-dropzone.dragover {
+            border-color: #38bdf8;
+            background: rgba(14, 165, 233, 0.12);
+        }
+        .ocr-dropzone-title { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+        .ocr-dropzone-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+
+        .ocr-controls-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ocr-progress-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .ocr-progress-wrap.show { display: flex; }
+        .ocr-progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            overflow: hidden;
+        }
+        .ocr-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+            transition: width 0.25s ease;
+        }
+        .ocr-progress-text { font-size: 11px; color: #bae6fd; }
+
+        .mini-cal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .mini-month-card {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            padding: 7px;
+        }
+
+        .mini-month-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #e2e8f0;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .mini-weekdays, .mini-days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 2px;
+        }
+
+        .mini-wday {
+            font-size: 9.5px;
+            color: #64748b;
+            text-align: center;
+            font-weight: 700;
+            padding-bottom: 2px;
+        }
+        .mini-wday.sat { color: #38bdf8; }
+        .mini-wday.sun { color: #fb7185; }
+
+        .mini-day-btn {
+            height: 22px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            background: rgba(15, 23, 42, 0.45);
+            color: #cbd5e1;
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            font-family: inherit;
+        }
+        .mini-day-btn:hover { border-color: #38bdf8; color: #fff; }
+        .mini-day-btn.is-weekend-off {
+            background: rgba(30, 41, 59, 0.72);
+            color: #94a3b8;
+        }
+        .mini-day-btn.is-holiday {
+            background: rgba(244, 63, 94, 0.28);
+            border-color: rgba(251, 113, 133, 0.55);
+            color: #fecdd3;
+            font-weight: 700;
+        }
+        .mini-day-btn.is-special-workday {
+            background: rgba(16, 185, 129, 0.28);
+            border-color: rgba(52, 211, 153, 0.6);
+            color: #a7f3d0;
+            font-weight: 700;
+        }
+        .mini-day-btn.is-selected {
+            box-shadow: 0 0 0 1.5px #38bdf8;
+        }
+
+        .cal-day-editor {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            font-size: 11.5px;
+        }
+
+        .cal-legend-mini {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .cal-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-right: 4px;
+            vertical-align: -1px;
+        }
+
+        .cal-fy-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .cal-fy-bar-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-right: 4px;
+        }
+
+        .cal-fy-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.14s ease;
+        }
+        .cal-fy-chip:hover {
+            border-color: #38bdf8;
+            color: #fff;
+        }
+        .cal-fy-chip.has-data {
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #a7f3d0;
+        }
+        .cal-fy-chip.active {
+            background: rgba(14, 165, 233, 0.24);
+            border-color: rgba(56, 189, 248, 0.8);
+            color: #e0f2fe;
+            font-weight: 700;
+        }
+        .cal-fy-chip-count {
+            font-size: 10px;
+            opacity: 0.88;
         }
 
         .mini-icon-btn {
@@ -916,7 +1518,11 @@
             .image-container { width: min(100%, 300px); margin: 0 auto; }
             .board-shell { width: min(620px, calc(100% - 28px)); padding: 14px; }
             .cal-cell { min-height: 82px; padding: 4px; }
-            .member-edit-row { grid-template-columns: 1fr 1fr; }
+            .member-edit-header { display: none; }
+            .member-edit-row { grid-template-columns: 1fr 1fr; padding: 10px; gap: 8px; }
+            .member-field-label { display: block; }
+            .member-row-actions { grid-column: 1 / -1; justify-content: flex-end; padding-top: 2px; }
+            .mini-cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
     </style>
 </head>
@@ -946,13 +1552,13 @@
             <p class="intro">職場メンバーの動静（在宅・出張・外出・直行/直退・休暇）と共通の締切を共有します。下のボードやカレンダーから登録すると全員の画面に反映されます。</p>
             <div class="hero-actions">
                 <button type="button" class="alice-btn" onclick="openDeadlineModal()">共有締切を追加</button>
-                <button type="button" class="alice-btn-sub" onclick="openSettingsModal()">ボード・メンバー設定</button>
+                <button type="button" class="alice-btn-sub" onclick="openSettingsModal()">ボード・メンバー・休日設定</button>
                 <button type="button" class="alice-btn-sub" onclick="fetchBoard(true)">最新に更新</button>
             </div>
             <h3 class="digest-heading" id="todayDigestTitle">本日の動静</h3>
             <div class="today-digest">
                 <div class="today-digest-meta">
-                    <span>当日の登録状況</span>
+                    <span id="todayDigestStatusLabel">当日の登録状況</span>
                     <span id="syncStatus">読み込み中...</span>
                 </div>
                 <div id="todayDigestList" class="today-digest-list"></div>
@@ -1015,6 +1621,7 @@
                 <span class="legend-chip st-remote">在宅</span>
                 <span class="legend-chip st-business">出張</span>
                 <span class="legend-chip st-outing">外出 / 直行 / 直退</span>
+                <span class="legend-chip st-holiday-work">休出</span>
                 <span class="legend-chip st-vacation">有休</span>
                 <span class="legend-chip st-half">AM休 / PM休</span>
             </div>
@@ -1039,24 +1646,49 @@
             <div id="paletteCurrentList"></div>
         </div>
 
+        <div class="palette-range-box">
+            <div class="palette-range-top">
+                <span class="palette-range-label">期間指定（開始 〜 終了）</span>
+                <span id="paletteRangeSummary" class="palette-range-summary">1日間</span>
+            </div>
+            <div class="palette-range-dates">
+                <input id="paletteStartDate" type="date" class="p-input" aria-label="開始日" onchange="onPaletteRangeChange('start')">
+                <span class="palette-range-sep">〜</span>
+                <input id="paletteEndDate" type="date" class="p-input" aria-label="終了日" onchange="onPaletteRangeChange('end')">
+            </div>
+            <div class="palette-range-tools">
+                <div class="palette-presets">
+                    <button type="button" class="palette-preset-btn" data-preset="1" onclick="setPaletteRangePreset('1')">当日</button>
+                    <button type="button" class="palette-preset-btn" data-preset="2" onclick="setPaletteRangePreset('2')">2日間</button>
+                    <button type="button" class="palette-preset-btn" data-preset="3" onclick="setPaletteRangePreset('3')">3日間</button>
+                    <button type="button" id="palettePresetEndWeek" class="palette-preset-btn" data-preset="week" onclick="setPaletteRangePreset('week')">金まで</button>
+                </div>
+                <label id="paletteSkipWrap" class="palette-skip-check" title="2日以上の期間指定時に土日・会社休日を除外します">
+                    <input id="paletteSkipWeekends" type="checkbox" onchange="onPaletteRangeChange('skip')">
+                    <span>休日除く</span>
+                </label>
+            </div>
+        </div>
+
         <div class="palette-inputs">
             <input id="paletteTime" type="text" class="p-input" placeholder="13:00" maxlength="24" title="時刻（任意：例 13:00 / AM）">
             <input id="palettePlace" type="text" class="p-input" placeholder="場所・用件（例：本社）" maxlength="80" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addEntry('OUTING'); }">
         </div>
 
         <div class="palette-grid">
-            <button type="button" class="palette-chip st-remote"   onclick="addEntry('REMOTE')">在宅</button>
-            <button type="button" class="palette-chip st-business" onclick="addEntry('BUSINESS')">出張</button>
-            <button type="button" class="palette-chip st-outing"   onclick="addEntry('OUTING')">外出</button>
-            <button type="button" class="palette-chip st-outing"   onclick="addEntry('DIRECT_OUT')">直退</button>
-            <button type="button" class="palette-chip st-outing"   onclick="addEntry('DIRECT_IN')">直行</button>
-            <button type="button" class="palette-chip st-vacation" onclick="addEntry('VACATION')">有休</button>
-            <button type="button" class="palette-chip st-half"     onclick="addEntry('AM_OFF')">AM休</button>
-            <button type="button" class="palette-chip st-half"     onclick="addEntry('PM_OFF')">PM休</button>
+            <button type="button" class="palette-chip st-remote"       onclick="addEntry('REMOTE')">在宅</button>
+            <button type="button" class="palette-chip st-business"     onclick="addEntry('BUSINESS')">出張</button>
+            <button type="button" class="palette-chip st-outing"       onclick="addEntry('OUTING')">外出</button>
+            <button type="button" class="palette-chip st-outing"       onclick="addEntry('DIRECT_IN')">直行</button>
+            <button type="button" class="palette-chip st-outing"       onclick="addEntry('DIRECT_OUT')">直退</button>
+            <button type="button" class="palette-chip st-holiday-work" onclick="addEntry('HOLIDAY_WORK')">休出</button>
+            <button type="button" class="palette-chip st-vacation"     onclick="addEntry('VACATION')">有休</button>
+            <button type="button" class="palette-chip st-half"         onclick="addEntry('AM_OFF')">AM休</button>
+            <button type="button" class="palette-chip st-half"         onclick="addEntry('PM_OFF')">PM休</button>
         </div>
 
         <div class="palette-footer">
-            <button type="button" class="btn-clear-cell" onclick="clearCell()">出社（全クリア）に戻す</button>
+            <button type="button" id="paletteClearBtn" class="btn-clear-cell" onclick="clearCell()">出社（全クリア）に戻す</button>
         </div>
     </div>
 
@@ -1086,24 +1718,130 @@
         </div>
     </div>
 
-    <!-- ボード名・メンバー設定モーダル -->
+    <!-- ボード名・メンバー・会社休日設定モーダル -->
     <div id="settingsModal" class="modal-overlay" onclick="if(event.target===this) closeSettingsModal()">
         <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">ボード・メンバー設定</h3>
+                <h3 class="modal-title">ボード・メンバー・休日設定</h3>
                 <button type="button" class="palette-close" onclick="closeSettingsModal()">✕</button>
             </div>
+            <div class="modal-tabs" role="tablist">
+                <button type="button" id="settingsTabBtnMembers" class="modal-tab-btn active" onclick="switchSettingsTab('members')">メンバー管理</button>
+                <button type="button" id="settingsTabBtnCalendar" class="modal-tab-btn" onclick="switchSettingsTab('calendar')">会社休日カレンダー</button>
+            </div>
             <div class="modal-body">
-                <div>
-                    <label class="form-label" for="boardTitleInput">表の見出し名</label>
-                    <input id="boardTitleInput" type="text" class="p-input" maxlength="80" placeholder="例：大江事業所メンバー">
-                </div>
-                <div>
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                        <label class="form-label" style="margin: 0;">メンバー一覧（ID・氏名・所属・役職・並び順）</label>
-                        <button type="button" class="mini-icon-btn" onclick="addDraftMember()">＋ メンバー追加</button>
+                <!-- TAB 1: メンバー管理 -->
+                <div id="settingsPaneMembers" class="modal-tab-pane active">
+                    <div>
+                        <label class="form-label" for="boardTitleInput">表の見出し名</label>
+                        <input id="boardTitleInput" type="text" class="p-input" maxlength="80" placeholder="例：大江事業所メンバー">
                     </div>
-                    <div id="memberEditList" style="max-height: 280px; overflow-y: auto; padding-right: 4px;"></div>
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                            <label class="form-label" style="margin: 0;">メンバー一覧<span id="memberCountBadge" class="member-count-badge">0名</span></label>
+                            <button type="button" class="mini-icon-btn" onclick="addDraftMember()">＋ メンバー追加</button>
+                        </div>
+                        <div class="member-io-bar">
+                            <div class="member-io-group">
+                                <input id="memberImportFile" type="file" accept=".xlsx,.csv" style="display: none;" onchange="handleMemberFileImport(this)">
+                                <button type="button" class="mini-icon-btn accent" onclick="triggerMemberFileImport()" title="社員ID・氏名・所属・役職のExcel(.xlsx)またはCSV(.csv)を取り込み">名簿を取込 (.xlsx / .csv)</button>
+                            </div>
+                            <div class="member-io-group">
+                                <button type="button" class="mini-icon-btn" onclick="exportDraftMembers('xlsx')" title="現在のメンバー一覧をExcel(.xlsx)でダウンロード">Excel出力</button>
+                                <button type="button" class="mini-icon-btn" onclick="exportDraftMembers('csv')" title="現在のメンバー一覧をCSV(.csv)でダウンロード">CSV出力</button>
+                            </div>
+                        </div>
+                        <div id="memberImportSummary" class="import-notice" role="status" aria-live="polite"></div>
+                        <div class="member-edit-box">
+                            <div id="memberEditScroll" class="member-edit-scroll">
+                                <div class="member-edit-header" role="row">
+                                    <span role="columnheader">社員ID</span>
+                                    <span role="columnheader">氏名</span>
+                                    <span role="columnheader">所属</span>
+                                    <span role="columnheader">役職</span>
+                                    <span role="columnheader" class="col-actions">操作</span>
+                                </div>
+                                <div id="memberEditList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: 会社休日カレンダー -->
+                <div id="settingsPaneCalendar" class="modal-tab-pane">
+                    <div id="calFiscalQuickBar" class="cal-fy-bar"></div>
+                    <div class="cal-toolbar">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <div class="cal-mode-toggle">
+                                <button type="button" id="calModeFiscalBtn" class="cal-mode-btn active" onclick="setCalViewMode('fiscal')">年度 (4〜3月)</button>
+                                <button type="button" id="calModeCalendarBtn" class="cal-mode-btn" onclick="setCalViewMode('calendar')">暦年 (1〜12月)</button>
+                            </div>
+                            <div class="cal-year-nav">
+                                <button type="button" class="mini-icon-btn" onclick="shiftCalPeriod(-1)">◀</button>
+                                <span id="calPeriodTitle" class="cal-year-label">2026年度</span>
+                                <button type="button" class="mini-icon-btn" onclick="shiftCalPeriod(1)">▶</button>
+                            </div>
+                        </div>
+                        <span id="calHolidayCountPill" class="cal-count-pill">休日計 0日</span>
+                    </div>
+
+                    <div class="member-io-bar" style="margin-bottom: 0;">
+                        <div class="member-io-group">
+                            <button type="button" class="mini-icon-btn accent" onclick="applyJapanHolidays()" title="表示中の12ヶ月分の国民の祝日・振替休日を会社休日へ一括反映">日本の祝日をセット</button>
+                            <button type="button" class="mini-icon-btn danger" onclick="resetPeriodCalendar()" title="表示中の12ヶ月分の設定をクリア（土日のみに戻す）">表示期間をリセット</button>
+                        </div>
+                        <div class="member-io-group">
+                            <input id="calendarImportFile" type="file" accept=".xlsx,.csv" style="display: none;" onchange="handleCalendarFileImport(this)">
+                            <button type="button" class="mini-icon-btn" onclick="triggerCalendarFileImport()">Excel/CSV取込</button>
+                            <button type="button" class="mini-icon-btn" onclick="exportDraftCalendar('xlsx')">Excel出力</button>
+                            <button type="button" class="mini-icon-btn" onclick="exportDraftCalendar('csv')">CSV出力</button>
+                        </div>
+                    </div>
+
+                    <div class="ocr-box">
+                        <div class="ocr-box-head">
+                            <span>PDF / 画像 AIカレンダー読取（ローカル Vision LLM）</span>
+                            <span id="ocrCapBadge" class="ocr-cap-badge">読取待機中</span>
+                        </div>
+                        <input id="ocrDocumentFile" type="file" accept=".pdf,image/*" style="display: none;" onchange="handleOcrFileInput(this)">
+                        <div id="ocrDropZone" class="ocr-dropzone" onclick="triggerOcrFilePicker()"
+                             ondragover="event.preventDefault(); this.classList.add('dragover');"
+                             ondragleave="this.classList.remove('dragover');"
+                             ondrop="handleOcrDrop(event)">
+                            <div class="ocr-dropzone-title">ここに年間カレンダー PDF / 画像をドロップ、クリックして選択、または Ctrl+V で貼付</div>
+                            <div class="ocr-dropzone-sub">網掛け休日・特別稼働日を自動抽出して下の12ヶ月カレンダーへ仮反映します（最大15MB）</div>
+                        </div>
+                        <div class="ocr-controls-row">
+                            <input id="ocrHintInput" type="text" class="p-input" style="flex: 1; min-width: 220px;" maxlength="200" placeholder="補足ヒント（任意：例「赤とピンクが休み、黄色は有休奨励日で稼働日」）">
+                        </div>
+                        <div id="ocrProgressWrap" class="ocr-progress-wrap">
+                            <div class="ocr-progress-track"><div id="ocrProgressBar" class="ocr-progress-bar"></div></div>
+                            <div id="ocrProgressText" class="ocr-progress-text"></div>
+                        </div>
+                        <div id="ocrSummaryBox" class="import-notice" style="margin-bottom: 0;" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <div class="cal-legend-mini">
+                        <span>日付クリックで切替（平日: 稼働日⇄会社休日 / 土日: 休日⇄特別稼働日）</span>
+                        <span><span class="cal-dot" style="background: rgba(244,63,94,0.55);"></span>会社休日</span>
+                        <span><span class="cal-dot" style="background: rgba(30,41,59,0.95); border: 1px solid #475569;"></span>通常土日</span>
+                        <span><span class="cal-dot" style="background: rgba(16,185,129,0.55);"></span>特別稼働日（出勤）</span>
+                    </div>
+
+                    <div id="miniCalGrid" class="mini-cal-grid"></div>
+
+                    <div id="calDayEditor" class="cal-day-editor" style="display: none;">
+                        <div>
+                            <strong id="calSelectedDateLabel" style="color: #7dd3fc;"></strong>
+                            <span id="calSelectedKindLabel" style="margin-left: 6px; color: #cbd5e1;"></span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <input id="calSelectedNameInput" type="text" class="p-input" style="width: 170px;" maxlength="60" placeholder="名称（例：GW・夏季休暇）" oninput="updateSelectedCalDayName(this.value)">
+                            <button type="button" class="mini-icon-btn" onclick="setSelectedCalDayMode('holiday')">会社休日にする</button>
+                            <button type="button" class="mini-icon-btn" onclick="setSelectedCalDayMode('workday')">特別稼働日にする</button>
+                            <button type="button" class="mini-icon-btn danger" onclick="setSelectedCalDayMode('normal')">通常に戻す</button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -1117,14 +1855,15 @@
 
     <script>
         const STATUS_MAP = {
-            REMOTE:     { label: '在宅', cls: 'st-remote',   paren: false },
-            BUSINESS:   { label: '出張', cls: 'st-business', paren: false },
-            OUTING:     { label: '外出', cls: 'st-outing',   paren: true },
-            DIRECT_IN:  { label: '直行', cls: 'st-outing',   paren: true },
-            DIRECT_OUT: { label: '直退', cls: 'st-outing',   paren: true },
-            VACATION:   { label: '有休', cls: 'st-vacation', paren: false },
-            AM_OFF:     { label: 'AM休', cls: 'st-half',     paren: false },
-            PM_OFF:     { label: 'PM休', cls: 'st-half',     paren: false }
+            REMOTE:       { label: '在宅', cls: 'st-remote',       paren: false },
+            BUSINESS:     { label: '出張', cls: 'st-business',     paren: false },
+            OUTING:       { label: '外出', cls: 'st-outing',       paren: true },
+            DIRECT_IN:    { label: '直行', cls: 'st-outing',       paren: true },
+            DIRECT_OUT:   { label: '直退', cls: 'st-outing',       paren: true },
+            HOLIDAY_WORK: { label: '休出', cls: 'st-holiday-work', paren: false },
+            VACATION:     { label: '有休', cls: 'st-vacation',     paren: false },
+            AM_OFF:       { label: 'AM休', cls: 'st-half',         paren: false },
+            PM_OFF:       { label: 'PM休', cls: 'st-half',         paren: false }
         };
 
         let boardState = {
@@ -1132,6 +1871,7 @@
             members: [],
             cellEntries: {},
             deadlines: [],
+            calendar: { holidays: [], workdays: [] },
             updatedAt: ''
         };
 
@@ -1139,6 +1879,12 @@
         let currentAnchor = new Date();
         let activeTarget = null;
         let draftMembers = [];
+        let draftCalendar = { holidays: [], workdays: [] };
+        let calViewMode = 'fiscal'; // 'fiscal' (4..3) | 'calendar' (1..12)
+        let calBaseYear = (new Date().getMonth() + 1) >= 4 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+        let selectedCalDate = '';
+        let ocrPollTimer = null;
+        let ocrCapabilitiesLoaded = false;
 
         function fmtISO(d) {
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1148,6 +1894,12 @@
             const d = new Date(base);
             d.setDate(d.getDate() + n);
             return d;
+        }
+
+        function parseISO(iso) {
+            const [y, m, d] = (iso || '').split('-').map(Number);
+            if (!y || !m || !d) return null;
+            return new Date(y, m - 1, d);
         }
 
         function getWeekMonday(d) {
@@ -1202,6 +1954,12 @@
                     members: Array.isArray(data.members) ? data.members : [],
                     cellEntries: (data.cellEntries && typeof data.cellEntries === 'object') ? data.cellEntries : {},
                     deadlines: Array.isArray(data.deadlines) ? data.deadlines : [],
+                    calendar: (data.calendar && typeof data.calendar === 'object')
+                        ? {
+                            holidays: Array.isArray(data.calendar.holidays) ? data.calendar.holidays : [],
+                            workdays: Array.isArray(data.calendar.workdays) ? data.calendar.workdays : [],
+                        }
+                        : { holidays: [], workdays: [] },
                     updatedAt: data.updatedAt || ''
                 };
                 renderAll();
@@ -1225,7 +1983,8 @@
                         boardTitle: boardState.boardTitle,
                         members: boardState.members,
                         cellEntries: boardState.cellEntries,
-                        deadlines: boardState.deadlines
+                        deadlines: boardState.deadlines,
+                        calendar: boardState.calendar
                     })
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1296,12 +2055,60 @@
             if (depts.includes(cur)) sel.value = cur;
         }
 
+        function getDayCalendarStatus(iso, calSource = boardState.calendar) {
+            const d = parseISO(iso);
+            const w = d ? d.getDay() : 1;
+            const isWeekend = (w === 0 || w === 6);
+            const cal = calSource || { holidays: [], workdays: [] };
+            const workday = (cal.workdays || []).find(x => x.date === iso);
+            if (workday) {
+                return {
+                    isWorkingDay: true,
+                    isSpecialWorkday: true,
+                    isCompanyHoliday: false,
+                    isWeekend,
+                    label: workday.name || '稼働日',
+                };
+            }
+            const holiday = (cal.holidays || []).find(x => x.date === iso);
+            if (holiday) {
+                return {
+                    isWorkingDay: false,
+                    isSpecialWorkday: false,
+                    isCompanyHoliday: true,
+                    isWeekend,
+                    label: holiday.name || '会社休日',
+                };
+            }
+            return {
+                isWorkingDay: !isWeekend,
+                isSpecialWorkday: false,
+                isCompanyHoliday: false,
+                isWeekend,
+                label: '',
+            };
+        }
+
         function renderTodayDigest() {
             const now = new Date();
             const todayISO = fmtISO(now);
             const wdays = ['日', '月', '火', '水', '木', '金', '土'];
             document.getElementById('todayDigestTitle').textContent =
                 `本日の動静（${now.getMonth() + 1}月${now.getDate()}日 ${wdays[now.getDay()]}）`;
+
+            const dayStatus = getDayCalendarStatus(todayISO);
+            const labelEl = document.getElementById('todayDigestStatusLabel');
+            if (labelEl) {
+                if (dayStatus.isWorkingDay) {
+                    labelEl.textContent = dayStatus.isSpecialWorkday
+                        ? `特別稼働日（${dayStatus.label}）`
+                        : '当日の登録状況';
+                } else {
+                    labelEl.textContent = dayStatus.label
+                        ? `休日（${dayStatus.label}）`
+                        : '休日（非稼働日）';
+                }
+            }
 
             const listEl = document.getElementById('todayDigestList');
             const badges = [];
@@ -1314,7 +2121,12 @@
             });
 
             if (!badges.length) {
-                listEl.innerHTML = '<span style="font-size: 12.5px; color: rgba(255,255,255,0.85);">本日は全員通常出社予定です。</span>';
+                if (dayStatus.isWorkingDay) {
+                    listEl.innerHTML = '<span style="font-size: 12.5px; color: rgba(255,255,255,0.85);">本日は全員通常出社予定です。</span>';
+                } else {
+                    const holidayNote = dayStatus.label ? `（${escapeHtml(dayStatus.label)}）` : '';
+                    listEl.innerHTML = `<span style="font-size: 12.5px; color: #fda4af;">本日は休日${holidayNote}のため、休日出勤者はいません。</span>`;
+                }
             } else {
                 listEl.innerHTML = badges.join('');
             }
@@ -1384,10 +2196,16 @@
                 const iso = fmtISO(d);
                 const isToday = iso === todayISO;
                 const w = d.getDay();
-                const dayCls = w === 6 ? 'sat' : (w === 0 ? 'sun' : '');
-                headHtml += `<th class="th-day ${isToday ? 'is-today' : ''}">
+                const st = getDayCalendarStatus(iso);
+                const dayCls = st.isCompanyHoliday ? 'sun' : (w === 6 ? 'sat' : (w === 0 ? 'sun' : ''));
+                const thCls = `${isToday ? 'is-today' : ''} ${st.isCompanyHoliday ? 'is-holiday' : ''}`.trim();
+                const tagHtml = st.isCompanyHoliday
+                    ? `<div class="holiday-tag" title="${escapeHtml(st.label)}">${escapeHtml(st.label)}</div>`
+                    : (st.isSpecialWorkday ? `<div class="workday-pill" title="${escapeHtml(st.label)}">${escapeHtml(st.label)}</div>` : '');
+                headHtml += `<th class="th-day ${thCls}">
                     <div class="th-wday ${dayCls}">${wdays[w]}</div>
                     <div class="th-date ${dayCls}">${d.getDate()}</div>
+                    ${tagHtml}
                     ${isToday ? '<span class="today-pill">本日</span>' : ''}
                 </th>`;
             });
@@ -1395,7 +2213,7 @@
 
             let bodyHtml = '<tbody>';
             if (!visible.length) {
-                bodyHtml += `<tr><td colspan="8" style="padding: 28px; text-align: center; color: #94a3b8; font-size: 13px;">メンバーが登録されていません。「ボード・メンバー設定」から追加してください。</td></tr>`;
+                bodyHtml += `<tr><td colspan="8" style="padding: 28px; text-align: center; color: #94a3b8; font-size: 13px;">メンバーが登録されていません。「ボード・メンバー・休日設定」から追加してください。</td></tr>`;
             } else {
                 visible.forEach(m => {
                     bodyHtml += `<tr>
@@ -1410,7 +2228,7 @@
                     days.forEach(d => {
                         const iso = fmtISO(d);
                         const isToday = iso === todayISO;
-                        const isWknd = d.getDay() === 0 || d.getDay() === 6;
+                        const st = getDayCalendarStatus(iso);
                         const list = boardState.cellEntries[`${m.id}_${iso}`] || [];
 
                         let inner = '<span class="cell-empty-plus">＋</span>';
@@ -1421,7 +2239,10 @@
                             }).join('');
                         }
 
-                        bodyHtml += `<td class="td-day ${isToday ? 'is-today' : (isWknd ? 'is-wknd' : '')}">
+                        const tdCls = isToday
+                            ? 'is-today'
+                            : (st.isCompanyHoliday ? 'is-holiday' : (!st.isWorkingDay ? 'is-wknd' : ''));
+                        bodyHtml += `<td class="td-day ${tdCls}">
                             <button type="button" class="cell-btn" onclick="openPalette(event, '${escapeHtml(m.id)}', '${iso}', false)">${inner}</button>
                         </td>`;
                     });
@@ -1452,10 +2273,15 @@
                 const isOther = d.getMonth() !== month;
                 const isToday = iso === todayISO;
                 const w = d.getDay();
-                const isWknd = w === 0 || w === 6;
-                const numCls = w === 6 ? 'sat' : (w === 0 ? 'sun' : '');
+                const st = getDayCalendarStatus(iso);
+                const numCls = st.isCompanyHoliday ? 'sun' : (w === 6 ? 'sat' : (w === 0 ? 'sun' : ''));
 
                 const items = [];
+                if (st.isCompanyHoliday) {
+                    items.push(`<div class="cal-badge" style="background: rgba(244,63,94,0.2); border: 1px solid rgba(251,113,133,0.42); color: #fda4af;" title="会社休日: ${escapeHtml(st.label)}">${escapeHtml(st.label)}</div>`);
+                } else if (st.isSpecialWorkday) {
+                    items.push(`<div class="cal-badge" style="background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.45); color: #6ee7b7;" title="特別稼働日: ${escapeHtml(st.label)}">${escapeHtml(st.label)}</div>`);
+                }
                 // 当日の締切
                 boardState.deadlines.filter(dl => dl.date === iso && !dl.done).forEach(dl => {
                     items.push(`<div class="cal-badge cal-dl-badge" title="締切: ${escapeHtml(dl.title)}">締切: ${escapeHtml(dl.title)}</div>`);
@@ -1479,7 +2305,7 @@
 
                 const defaultMemberId = visibleMembers[0] ? visibleMembers[0].id : (boardState.members[0] ? boardState.members[0].id : '');
                 cellsHtml += `
-                    <div class="cal-cell ${isOther ? 'other-month' : ''} ${isToday ? 'is-today' : (isWknd ? 'is-wknd' : '')}"
+                    <div class="cal-cell ${isOther ? 'other-month' : ''} ${isToday ? 'is-today' : (st.isCompanyHoliday ? 'is-holiday' : (st.isSpecialWorkday ? 'is-special-workday' : (!st.isWorkingDay ? 'is-wknd' : '')))}"
                          onclick="openPalette(event, '${escapeHtml(defaultMemberId)}', '${iso}', true)">
                         <div class="cal-day-top">
                             <span class="cal-day-num ${numCls}">${d.getDate()}</span>
@@ -1518,6 +2344,157 @@
             }).join('');
         }
 
+        const MAX_RANGE_DAYS = 62;
+
+        function getPaletteTargetDates() {
+            const startEl = document.getElementById('paletteStartDate');
+            const endEl = document.getElementById('paletteEndDate');
+            const skipEl = document.getElementById('paletteSkipWeekends');
+            const startISO = (startEl && startEl.value) || (activeTarget && activeTarget.iso) || '';
+            const endISO = (endEl && endEl.value) || startISO;
+            const startDate = parseISO(startISO);
+            const endDate = parseISO(endISO);
+            if (!startDate || !endDate) {
+                return { dates: [], startISO, endISO, isRange: false, error: '日付が不正です' };
+            }
+            if (endDate < startDate) {
+                return { dates: [], startISO, endISO, isRange: false, error: '終了日は開始日以降にしてください' };
+            }
+            const totalSpan = Math.round((endDate - startDate) / 86400000) + 1;
+            if (totalSpan > MAX_RANGE_DAYS) {
+                return { dates: [], startISO, endISO, isRange: true, error: `期間は最大 ${MAX_RANGE_DAYS}日間までです` };
+            }
+            const isRange = totalSpan > 1;
+            const skipWeekends = isRange && Boolean(skipEl && skipEl.checked);
+            const dates = [];
+            for (let i = 0; i < totalSpan; i++) {
+                const iso = fmtISO(addDays(startDate, i));
+                if (skipWeekends && !getDayCalendarStatus(iso).isWorkingDay) continue;
+                dates.push(iso);
+            }
+            if (!dates.length) {
+                return { dates: [], startISO, endISO, isRange, error: '対象日が0日です（休日除くを解除してください）' };
+            }
+            return { dates, startISO, endISO, isRange, skipWeekends, error: '' };
+        }
+
+        function updatePaletteHeaderAndRangeUI() {
+            if (!activeTarget) return;
+            const info = getPaletteTargetDates();
+            const summaryEl = document.getElementById('paletteRangeSummary');
+            const skipWrap = document.getElementById('paletteSkipWrap');
+            const clearBtn = document.getElementById('paletteClearBtn');
+            const titleEl = document.getElementById('paletteTitle');
+            const weekBtn = document.getElementById('palettePresetEndWeek');
+
+            const startDate = parseISO(info.startISO);
+            if (weekBtn && startDate) {
+                const w = startDate.getDay();
+                weekBtn.textContent = (w >= 1 && w <= 4) ? '金まで' : '5日間';
+            }
+
+            if (skipWrap) {
+                skipWrap.classList.toggle('muted', !info.isRange);
+            }
+
+            if (summaryEl) {
+                if (info.error) {
+                    summaryEl.textContent = info.error;
+                    summaryEl.classList.add('warn');
+                } else {
+                    summaryEl.classList.remove('warn');
+                    const suffix = info.skipWeekends ? '（休日除く）' : '';
+                    summaryEl.textContent = `${info.dates.length}日間${suffix}`;
+                }
+            }
+
+            // Update preset active state
+            document.querySelectorAll('#quickPalette .palette-preset-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (startDate && !info.error) {
+                const endDate = parseISO(info.endISO);
+                const span = endDate ? Math.round((endDate - startDate) / 86400000) + 1 : 1;
+                if (span === 1) {
+                    const b = document.querySelector('#quickPalette .palette-preset-btn[data-preset="1"]');
+                    if (b) b.classList.add('active');
+                } else if (span === 2) {
+                    const b = document.querySelector('#quickPalette .palette-preset-btn[data-preset="2"]');
+                    if (b) b.classList.add('active');
+                } else if (span === 3) {
+                    const b = document.querySelector('#quickPalette .palette-preset-btn[data-preset="3"]');
+                    if (b) b.classList.add('active');
+                } else {
+                    const w = startDate.getDay();
+                    const expectedSpan = (w >= 1 && w <= 4) ? (5 - w + 1) : 5;
+                    if (span === expectedSpan && weekBtn) weekBtn.classList.add('active');
+                }
+            }
+
+            // Update title & clear button label
+            const startMd = info.startISO ? info.startISO.slice(5).replace('-', '/') : '';
+            const endMd = info.endISO ? info.endISO.slice(5).replace('-', '/') : '';
+            const dateText = (info.isRange && endMd && endMd !== startMd) ? `${startMd}〜${endMd}` : startMd;
+            if (titleEl) {
+                if (activeTarget.showMemberPicker) {
+                    titleEl.textContent = `${dateText} の動静登録`;
+                } else {
+                    const m = boardState.members.find(x => x.id === activeTarget.memberId);
+                    titleEl.textContent = `${m ? m.name : activeTarget.memberId} (${dateText})`;
+                }
+            }
+            if (clearBtn) {
+                if (info.isRange && info.dates.length > 1) {
+                    clearBtn.textContent = `選択期間（${info.dates.length}日間）をクリア`;
+                } else {
+                    const st = getDayCalendarStatus(info.startISO);
+                    clearBtn.textContent = st.isWorkingDay ? '出社（全クリア）に戻す' : '予定をクリア';
+                }
+            }
+        }
+
+        function onPaletteRangeChange(changed) {
+            if (!activeTarget) return;
+            const startEl = document.getElementById('paletteStartDate');
+            const endEl = document.getElementById('paletteEndDate');
+            if (changed === 'start' && startEl.value) {
+                activeTarget.iso = startEl.value;
+                if (!endEl.value || endEl.value < startEl.value) {
+                    endEl.value = startEl.value;
+                }
+                renderPaletteCurrentList();
+            } else if (changed === 'end' && endEl.value && startEl.value && endEl.value < startEl.value) {
+                startEl.value = endEl.value;
+                activeTarget.iso = endEl.value;
+                renderPaletteCurrentList();
+            }
+            updatePaletteHeaderAndRangeUI();
+        }
+
+        function setPaletteRangePreset(preset) {
+            if (!activeTarget) return;
+            const startEl = document.getElementById('paletteStartDate');
+            const endEl = document.getElementById('paletteEndDate');
+            const baseISO = (startEl && startEl.value) || activeTarget.iso;
+            const baseDate = parseISO(baseISO);
+            if (!baseDate) return;
+
+            let offsetDays = 0;
+            if (preset === '1') {
+                offsetDays = 0;
+            } else if (preset === '2') {
+                offsetDays = 1;
+            } else if (preset === '3') {
+                offsetDays = 2;
+            } else if (preset === 'week') {
+                const w = baseDate.getDay();
+                offsetDays = (w >= 1 && w <= 4) ? (5 - w) : 4;
+            }
+            startEl.value = baseISO;
+            endEl.value = fmtISO(addDays(baseDate, offsetDays));
+            updatePaletteHeaderAndRangeUI();
+        }
+
         function openPalette(ev, memberId, iso, showMemberPicker = false) {
             ev.stopPropagation();
             if (!boardState.members.length) {
@@ -1525,8 +2502,7 @@
                 return;
             }
             const resolvedMemberId = memberId || boardState.members[0].id;
-            activeTarget = { memberId: resolvedMemberId, iso };
-            const md = iso.slice(5).replace('-', '/');
+            activeTarget = { memberId: resolvedMemberId, iso, showMemberPicker };
 
             const memberWrap = document.getElementById('paletteMemberWrap');
             const memberSel = document.getElementById('paletteMemberSelect');
@@ -1536,23 +2512,28 @@
                     `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${escapeHtml(m.dept || m.id)})</option>`
                 ).join('');
                 memberSel.value = resolvedMemberId;
-                document.getElementById('paletteTitle').textContent = `${md} の動静登録`;
             } else {
                 memberWrap.style.display = 'none';
-                const m = boardState.members.find(x => x.id === resolvedMemberId);
-                document.getElementById('paletteTitle').textContent = `${m ? m.name : resolvedMemberId} (${md})`;
             }
+
+            const startEl = document.getElementById('paletteStartDate');
+            const endEl = document.getElementById('paletteEndDate');
+            const skipEl = document.getElementById('paletteSkipWeekends');
+            startEl.value = iso;
+            endEl.value = iso;
+            skipEl.checked = getDayCalendarStatus(iso).isWorkingDay;
 
             document.getElementById('paletteTime').value = '';
             document.getElementById('palettePlace').value = '';
             renderPaletteCurrentList();
+            updatePaletteHeaderAndRangeUI();
 
             const pal = document.getElementById('quickPalette');
             pal.classList.add('open');
 
             const rect = ev.currentTarget.getBoundingClientRect();
-            const palW = 296;
-            const palH = pal.offsetHeight || 260;
+            const palW = pal.offsetWidth || 336;
+            const palH = pal.offsetHeight || 360;
             let left = rect.left + rect.width / 2 - palW / 2;
             let top = rect.bottom + 6;
             if (left < 10) left = 10;
@@ -1566,6 +2547,7 @@
             if (!activeTarget) return;
             activeTarget.memberId = document.getElementById('paletteMemberSelect').value;
             renderPaletteCurrentList();
+            updatePaletteHeaderAndRangeUI();
         }
 
         function closePalette() {
@@ -1575,15 +2557,52 @@
 
         function addEntry(code) {
             if (!activeTarget || !activeTarget.memberId) return;
-            const key = `${activeTarget.memberId}_${activeTarget.iso}`;
+            const rangeInfo = getPaletteTargetDates();
+            if (rangeInfo.error || !rangeInfo.dates.length) {
+                showToast(rangeInfo.error || '期間を確認してください');
+                return;
+            }
+
             const time = document.getElementById('paletteTime').value.trim();
             const place = document.getElementById('palettePlace').value.trim();
-            if (!boardState.cellEntries[key]) boardState.cellEntries[key] = [];
-            const item = { id: 'e_' + Date.now() + '_' + Math.floor(Math.random() * 1000), code, time, place };
-            boardState.cellEntries[key].push(item);
-            const b = formatEntryBadge(item);
+            const baseTs = Date.now();
+            let addedCount = 0;
+            let sampleItem = null;
+
+            rangeInfo.dates.forEach((iso, idx) => {
+                const key = `${activeTarget.memberId}_${iso}`;
+                if (!boardState.cellEntries[key]) boardState.cellEntries[key] = [];
+                const alreadyExists = boardState.cellEntries[key].some(
+                    e => e.code === code && (e.time || '') === time && (e.place || '') === place
+                );
+                if (!alreadyExists) {
+                    const item = {
+                        id: `e_${baseTs}_${idx}_${Math.floor(Math.random() * 1000)}`,
+                        code,
+                        time,
+                        place,
+                    };
+                    boardState.cellEntries[key].push(item);
+                    sampleItem = item;
+                    addedCount++;
+                } else if (!sampleItem) {
+                    sampleItem = { id: 'tmp', code, time, place };
+                }
+            });
+
+            const b = formatEntryBadge(sampleItem || { code, time, place });
             closePalette();
-            persistBoard(`「${b.text}」を登録しました`);
+            if (addedCount === 0) {
+                showToast(`「${b.text}」は指定期間に既に登録済みです`);
+                return;
+            }
+            if (rangeInfo.dates.length === 1) {
+                persistBoard(`「${b.text}」を登録しました`);
+            } else {
+                const startMd = rangeInfo.dates[0].slice(5).replace('-', '/');
+                const endMd = rangeInfo.dates[rangeInfo.dates.length - 1].slice(5).replace('-', '/');
+                persistBoard(`「${b.text}」を ${addedCount}日間（${startMd}〜${endMd}）登録しました`);
+            }
         }
 
         function removeSingleEntry(entryId) {
@@ -1597,10 +2616,23 @@
 
         function clearCell() {
             if (!activeTarget || !activeTarget.memberId) return;
-            const key = `${activeTarget.memberId}_${activeTarget.iso}`;
-            delete boardState.cellEntries[key];
+            const rangeInfo = getPaletteTargetDates();
+            if (rangeInfo.error || !rangeInfo.dates.length) {
+                showToast(rangeInfo.error || '期間を確認してください');
+                return;
+            }
+            rangeInfo.dates.forEach(iso => {
+                const key = `${activeTarget.memberId}_${iso}`;
+                delete boardState.cellEntries[key];
+            });
             closePalette();
-            persistBoard('出社（クリア）にしました');
+            if (rangeInfo.dates.length === 1) {
+                persistBoard('出社（クリア）にしました');
+            } else {
+                const startMd = rangeInfo.dates[0].slice(5).replace('-', '/');
+                const endMd = rangeInfo.dates[rangeInfo.dates.length - 1].slice(5).replace('-', '/');
+                persistBoard(`${rangeInfo.dates.length}日間（${startMd}〜${endMd}）をクリアしました`);
+            }
         }
 
         /* 締切モーダル */
@@ -1626,15 +2658,188 @@
         }
 
         /* ボード名・メンバー設定モーダル */
-        function openSettingsModal() {
+        function openSettingsModal(initialTab = 'members') {
             closePalette();
             document.getElementById('boardTitleInput').value = boardState.boardTitle;
             draftMembers = boardState.members.map(m => ({ ...m }));
+            draftCalendar = {
+                holidays: (boardState.calendar && boardState.calendar.holidays ? boardState.calendar.holidays : []).map(x => ({ ...x })),
+                workdays: (boardState.calendar && boardState.calendar.workdays ? boardState.calendar.workdays : []).map(x => ({ ...x })),
+            };
+            selectedCalDate = '';
+            clearMemberImportNotice();
+            clearOcrNotice();
             renderDraftMembers();
+            renderMiniCalendar();
+            switchSettingsTab(initialTab);
             document.getElementById('settingsModal').classList.add('open');
+            loadOcrCapabilities();
+        }
+
+        function switchSettingsTab(tab) {
+            const isMembers = tab !== 'calendar';
+            document.getElementById('settingsTabBtnMembers').classList.toggle('active', isMembers);
+            document.getElementById('settingsTabBtnCalendar').classList.toggle('active', !isMembers);
+            document.getElementById('settingsPaneMembers').classList.toggle('active', isMembers);
+            document.getElementById('settingsPaneCalendar').classList.toggle('active', !isMembers);
+        }
+
+        function clearMemberImportNotice() {
+            const box = document.getElementById('memberImportSummary');
+            if (!box) return;
+            box.className = 'import-notice';
+            box.innerHTML = '';
+        }
+
+        function showMemberImportError(message) {
+            const box = document.getElementById('memberImportSummary');
+            if (!box) return;
+            box.className = 'import-notice show error';
+            box.innerHTML = `<div><strong>取込エラー:</strong> ${escapeHtml(message)}</div>`;
+        }
+
+        function computeMemberImportDiff(prevMembers, nextMembers) {
+            const prevMap = new Map(prevMembers.map(m => [m.id, m]));
+            const nextMap = new Map(nextMembers.map(m => [m.id, m]));
+            let added = 0;
+            let updated = 0;
+            let removed = 0;
+
+            nextMembers.forEach(m => {
+                const old = prevMap.get(m.id);
+                if (!old) {
+                    added++;
+                } else if (old.name !== m.name || (old.dept || '') !== (m.dept || '') || (old.title || '') !== (m.title || '')) {
+                    updated++;
+                }
+            });
+            prevMembers.forEach(m => {
+                if (!nextMap.has(m.id)) removed++;
+            });
+
+            const commonPrevOrder = prevMembers.filter(m => nextMap.has(m.id)).map(m => m.id);
+            const commonNextOrder = nextMembers.filter(m => prevMap.has(m.id)).map(m => m.id);
+            const reordered = commonPrevOrder.some((id, idx) => id !== commonNextOrder[idx]);
+
+            return { added, updated, removed, reordered };
+        }
+
+        function triggerMemberFileImport() {
+            const input = document.getElementById('memberImportFile');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        async function handleMemberFileImport(input) {
+            const file = input && input.files && input.files[0];
+            if (!file) return;
+            clearMemberImportNotice();
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const res = await fetch('/stella/api/members/import', {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showMemberImportError(data.detail || `取込に失敗しました (HTTP ${res.status})`);
+                    return;
+                }
+
+                const imported = Array.isArray(data.members) ? data.members : [];
+                const diff = computeMemberImportDiff(boardState.members, imported);
+                draftMembers = imported.map(m => ({
+                    id: m.id || '',
+                    name: m.name || '',
+                    dept: m.dept || '',
+                    title: m.title || '',
+                }));
+                renderDraftMembers();
+                const scrollEl = document.getElementById('memberEditScroll');
+                if (scrollEl) scrollEl.scrollTop = 0;
+
+                const parts = [];
+                if (diff.added) parts.push(`新規追加 ${diff.added}名`);
+                if (diff.updated) parts.push(`情報更新 ${diff.updated}名`);
+                if (diff.removed) parts.push(`除外 ${diff.removed}名`);
+                if (diff.reordered) parts.push('並び順変更あり');
+                const diffText = parts.length ? parts.join(' / ') : '現行リストと差分なし';
+                const formatTag = (data.detectedFormat || '').toUpperCase();
+                const sheetSuffix = data.sheetName ? `・シート「${data.sheetName}」` : '';
+                const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+                const warnHtml = warnings.length
+                    ? `<ul class="import-notice-warn">${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`
+                    : '';
+
+                const box = document.getElementById('memberImportSummary');
+                if (box) {
+                    box.className = 'import-notice show ok';
+                    box.innerHTML = `
+                        <div><strong>名簿を読み込みました</strong>（${escapeHtml(file.name)} / ${escapeHtml(formatTag)}${escapeHtml(sheetSuffix)}・計 ${imported.length}名）</div>
+                        <div>差分: ${escapeHtml(diffText)}</div>
+                        <div class="import-notice-sub">※ 既存の動静予定は社員IDで自動引き継ぎされます。内容を確認して「保存して反映」を押してください。</div>
+                        ${warnHtml}
+                    `;
+                }
+                showToast(`名簿を読み込みました（${imported.length}名・未保存）`);
+            } catch (err) {
+                console.error(err);
+                showMemberImportError('サーバーとの通信に失敗しました。');
+            } finally {
+                input.value = '';
+            }
+        }
+
+        async function exportDraftMembers(format) {
+            syncDraftInputs();
+            const validMembers = draftMembers
+                .filter(m => m.id && m.name)
+                .map(m => ({
+                    id: m.id,
+                    name: m.name,
+                    dept: m.dept || '',
+                    title: m.title || '',
+                }));
+            try {
+                const res = await fetch('/stella/api/members/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ format, members: validMembers }),
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    showToast(errData.detail || '出力に失敗しました');
+                    return;
+                }
+                const blob = await res.blob();
+                const disposition = res.headers.get('Content-Disposition') || '';
+                const match = disposition.match(/filename="?([^"]+)"?/);
+                const filename = match ? match[1] : `stella_members.${format}`;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`${format.toUpperCase()}ファイルを出力しました`);
+            } catch (err) {
+                console.error(err);
+                showToast('ファイル出力に失敗しました');
+            }
         }
 
         function closeSettingsModal() {
+            if (ocrPollTimer) {
+                clearInterval(ocrPollTimer);
+                ocrPollTimer = null;
+            }
             document.getElementById('settingsModal').classList.remove('open');
         }
 
@@ -1647,14 +2852,32 @@
         }
 
         function renderDraftMembers() {
+            const badge = document.getElementById('memberCountBadge');
+            if (badge) badge.textContent = `${draftMembers.length}名`;
             const list = document.getElementById('memberEditList');
+            if (!draftMembers.length) {
+                list.innerHTML = `<div class="member-edit-empty">メンバーがいません。「＋ メンバー追加」から追加してください。</div>`;
+                return;
+            }
             list.innerHTML = draftMembers.map((m, i) => `
                 <div class="member-edit-row">
-                    <input class="p-input" data-idx="${i}" data-field="id" value="${escapeHtml(m.id)}" placeholder="EMP001" maxlength="40">
-                    <input class="p-input" data-idx="${i}" data-field="name" value="${escapeHtml(m.name)}" placeholder="氏名" maxlength="80">
-                    <input class="p-input" data-idx="${i}" data-field="dept" value="${escapeHtml(m.dept)}" placeholder="所属" maxlength="80">
-                    <input class="p-input" data-idx="${i}" data-field="title" value="${escapeHtml(m.title)}" placeholder="役職" maxlength="40">
-                    <div style="display: inline-flex; gap: 3px;">
+                    <label class="member-field">
+                        <span class="member-field-label">社員ID</span>
+                        <input class="p-input" data-idx="${i}" data-field="id" value="${escapeHtml(m.id)}" placeholder="EMP001" maxlength="40" aria-label="社員ID">
+                    </label>
+                    <label class="member-field">
+                        <span class="member-field-label">氏名</span>
+                        <input class="p-input" data-idx="${i}" data-field="name" value="${escapeHtml(m.name)}" placeholder="氏名" maxlength="80" aria-label="氏名">
+                    </label>
+                    <label class="member-field">
+                        <span class="member-field-label">所属</span>
+                        <input class="p-input" data-idx="${i}" data-field="dept" value="${escapeHtml(m.dept)}" placeholder="所属" maxlength="80" aria-label="所属">
+                    </label>
+                    <label class="member-field">
+                        <span class="member-field-label">役職</span>
+                        <input class="p-input" data-idx="${i}" data-field="title" value="${escapeHtml(m.title)}" placeholder="役職" maxlength="40" aria-label="役職">
+                    </label>
+                    <div class="member-row-actions">
                         <button type="button" class="mini-icon-btn" onclick="moveDraftMember(${i}, -1)" title="上へ">↑</button>
                         <button type="button" class="mini-icon-btn" onclick="moveDraftMember(${i}, 1)" title="下へ">↓</button>
                         <button type="button" class="mini-icon-btn danger" onclick="removeDraftMember(${i})" title="削除">×</button>
@@ -1668,6 +2891,10 @@
             const nextNum = String(draftMembers.length + 1).padStart(3, '0');
             draftMembers.push({ id: `EMP${nextNum}`, name: '', dept: '第1設計G', title: '' });
             renderDraftMembers();
+            const scrollEl = document.getElementById('memberEditScroll');
+            if (scrollEl) scrollEl.scrollTop = scrollEl.scrollHeight;
+            const newNameInput = document.querySelector(`#memberEditList input[data-idx="${draftMembers.length - 1}"][data-field="name"]`);
+            if (newNameInput) newNameInput.focus();
         }
 
         function moveDraftMember(idx, dir) {
@@ -1686,6 +2913,652 @@
             renderDraftMembers();
         }
 
+        function getFiscalYearOfISO(iso) {
+            const d = parseISO(iso);
+            if (!d) return new Date().getFullYear();
+            const m = d.getMonth() + 1;
+            return m >= 4 ? d.getFullYear() : d.getFullYear() - 1;
+        }
+
+        function getCurrentFiscalYear() {
+            const now = new Date();
+            return (now.getMonth() + 1) >= 4 ? now.getFullYear() : now.getFullYear() - 1;
+        }
+
+        function jumpToFiscalYear(fy) {
+            calViewMode = 'fiscal';
+            calBaseYear = fy;
+            selectedCalDate = '';
+            document.getElementById('calModeFiscalBtn').classList.add('active');
+            document.getElementById('calModeCalendarBtn').classList.remove('active');
+            renderMiniCalendar();
+        }
+
+        function renderFiscalQuickBar() {
+            const bar = document.getElementById('calFiscalQuickBar');
+            if (!bar) return;
+
+            const currentFY = getCurrentFiscalYear();
+            const nextFY = currentFY + 1;
+            const stats = new Map();
+
+            const ensureFy = (fy) => {
+                if (!stats.has(fy)) stats.set(fy, { hol: 0, work: 0 });
+                return stats.get(fy);
+            };
+            ensureFy(currentFY);
+            ensureFy(nextFY);
+
+            (draftCalendar.holidays || []).forEach(h => {
+                const fy = getFiscalYearOfISO(h.date);
+                ensureFy(fy).hol++;
+            });
+            (draftCalendar.workdays || []).forEach(w => {
+                const fy = getFiscalYearOfISO(w.date);
+                ensureFy(fy).work++;
+            });
+
+            const sortedYears = [...stats.keys()].sort((a, b) => a - b);
+            const chipsHtml = sortedYears.map(fy => {
+                const st = stats.get(fy);
+                const totalEntries = st.hol + st.work;
+                const roleTag = fy === currentFY ? '今年度 ' : (fy === nextFY ? '次年度 ' : '');
+                const isActive = (calViewMode === 'fiscal' && calBaseYear === fy);
+                const hasData = totalEntries > 0;
+                let countText = '未登録';
+                if (hasData) {
+                    const parts = [];
+                    if (st.hol) parts.push(`休${st.hol}`);
+                    if (st.work) parts.push(`出${st.work}`);
+                    countText = `登録済(${parts.join('/')})`;
+                }
+                return `
+                    <button type="button" class="cal-fy-chip ${hasData ? 'has-data' : ''} ${isActive ? 'active' : ''}"
+                            onclick="jumpToFiscalYear(${fy})"
+                            title="${fy}年度 (${fy}/4〜${fy + 1}/3) を表示">
+                        <span>${roleTag}${fy}年度</span>
+                        <span class="cal-fy-chip-count">${countText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            bar.innerHTML = `<span class="cal-fy-bar-label">保持年度:</span>${chipsHtml}`;
+        }
+
+        function mergeDraftCalendarForRange(incomingHolidays, incomingWorkdays, startISO, endISO) {
+            const keptHol = (draftCalendar.holidays || []).filter(x => x.date < startISO || x.date > endISO);
+            const keptWork = (draftCalendar.workdays || []).filter(x => x.date < startISO || x.date > endISO);
+            const inHol = (incomingHolidays || []).filter(x => x.date >= startISO && x.date <= endISO);
+            const inWork = (incomingWorkdays || []).filter(x => x.date >= startISO && x.date <= endISO);
+
+            const workMap = new Map();
+            [...keptWork, ...inWork].forEach(x => {
+                if (x && x.date) workMap.set(x.date, (x.name || '').trim());
+            });
+            const holMap = new Map();
+            [...keptHol, ...inHol].forEach(x => {
+                if (x && x.date && !workMap.has(x.date)) {
+                    holMap.set(x.date, (x.name || '').trim());
+                }
+            });
+
+            return {
+                holidays: [...holMap.entries()].map(([date, name]) => ({ date, name })).sort((a, b) => a.date.localeCompare(b.date)),
+                workdays: [...workMap.entries()].map(([date, name]) => ({ date, name })).sort((a, b) => a.date.localeCompare(b.date)),
+            };
+        }
+
+        function getCalPeriodBounds() {
+            if (calViewMode === 'fiscal') {
+                return {
+                    startYear: calBaseYear,
+                    startMonth: 4,
+                    endYear: calBaseYear + 1,
+                    endMonth: 3,
+                    label: `${calBaseYear}年度 (${calBaseYear}/4〜${calBaseYear + 1}/3)`,
+                };
+            }
+            return {
+                startYear: calBaseYear,
+                startMonth: 1,
+                endYear: calBaseYear,
+                endMonth: 12,
+                label: `${calBaseYear}年 (1〜12月)`,
+            };
+        }
+
+        function setCalViewMode(mode) {
+            calViewMode = mode === 'calendar' ? 'calendar' : 'fiscal';
+            document.getElementById('calModeFiscalBtn').classList.toggle('active', calViewMode === 'fiscal');
+            document.getElementById('calModeCalendarBtn').classList.toggle('active', calViewMode === 'calendar');
+            renderMiniCalendar();
+        }
+
+        function shiftCalPeriod(delta) {
+            calBaseYear += delta;
+            selectedCalDate = '';
+            renderMiniCalendar();
+        }
+
+        function getCalPeriodMonths() {
+            const bounds = getCalPeriodBounds();
+            const months = [];
+            let y = bounds.startYear;
+            let m = bounds.startMonth;
+            for (let i = 0; i < 12; i++) {
+                months.push({ year: y, month: m });
+                m++;
+                if (m > 12) {
+                    m = 1;
+                    y++;
+                }
+            }
+            return { bounds, months };
+        }
+
+        function renderMiniCalendar() {
+            renderFiscalQuickBar();
+            const { bounds, months } = getCalPeriodMonths();
+            document.getElementById('calPeriodTitle').textContent = bounds.label;
+
+            const holidayMap = new Map(draftCalendar.holidays.map(x => [x.date, x.name || '']));
+            const workdayMap = new Map(draftCalendar.workdays.map(x => [x.date, x.name || '']));
+
+            let periodHolidaysCount = 0;
+            let periodWeekdayHolidayCount = 0;
+            let periodWeekendWorkdayCount = 0;
+
+            const wHeaders = ['月', '火', '水', '木', '金', '土', '日'];
+            const cardsHtml = months.map(({ year, month }) => {
+                const firstDay = new Date(year, month - 1, 1);
+                const firstW = firstDay.getDay();
+                const leading = firstW === 0 ? 6 : firstW - 1;
+                const daysInMonth = new Date(year, month, 0).getDate();
+
+                let cells = '';
+                for (let b = 0; b < leading; b++) {
+                    cells += '<span></span>';
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const d = new Date(year, month - 1, day);
+                    const w = d.getDay();
+                    const isWknd = (w === 0 || w === 6);
+                    const iso = fmtISO(d);
+                    const isWorkOverride = workdayMap.has(iso);
+                    const isHolOverride = !isWorkOverride && holidayMap.has(iso);
+                    const isWorking = isWorkOverride ? true : (isHolOverride ? false : !isWknd);
+                    if (!isWorking) periodHolidaysCount++;
+                    if (isHolOverride && !isWknd) periodWeekdayHolidayCount++;
+                    if (isWorkOverride && isWknd) periodWeekendWorkdayCount++;
+
+                    let cls = '';
+                    if (isWorkOverride) cls = 'is-special-workday';
+                    else if (isHolOverride) cls = 'is-holiday';
+                    else if (isWknd) cls = 'is-weekend-off';
+                    if (iso === selectedCalDate) cls += ' is-selected';
+
+                    const label = isWorkOverride
+                        ? (workdayMap.get(iso) || '特別稼働日')
+                        : (isHolOverride ? (holidayMap.get(iso) || '会社休日') : (isWknd ? '休日' : '稼働日'));
+                    cells += `<button type="button" class="mini-day-btn ${cls}" onclick="onMiniCalDayClick('${iso}')" title="${iso} ${escapeHtml(label)}">${day}</button>`;
+                }
+
+                const heads = wHeaders.map((lbl, idx) => {
+                    const wCls = idx === 5 ? 'sat' : (idx === 6 ? 'sun' : '');
+                    return `<span class="mini-wday ${wCls}">${lbl}</span>`;
+                }).join('');
+
+                return `
+                    <div class="mini-month-card">
+                        <div class="mini-month-title">${year}年 ${month}月</div>
+                        <div class="mini-weekdays">${heads}</div>
+                        <div class="mini-days">${cells}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('miniCalGrid').innerHTML = cardsHtml;
+            const pill = document.getElementById('calHolidayCountPill');
+            if (pill) {
+                pill.textContent = `休日計 ${periodHolidaysCount}日（平日休+${periodWeekdayHolidayCount} / 土日出勤-${periodWeekendWorkdayCount}）`;
+            }
+            renderSelectedCalDayEditor();
+        }
+
+        function setDraftDayState(iso, mode, name = '') {
+            draftCalendar.holidays = draftCalendar.holidays.filter(x => x.date !== iso);
+            draftCalendar.workdays = draftCalendar.workdays.filter(x => x.date !== iso);
+            if (mode === 'holiday') {
+                draftCalendar.holidays.push({ date: iso, name: name.trim() });
+                draftCalendar.holidays.sort((a, b) => a.date.localeCompare(b.date));
+            } else if (mode === 'workday') {
+                draftCalendar.workdays.push({ date: iso, name: name.trim() });
+                draftCalendar.workdays.sort((a, b) => a.date.localeCompare(b.date));
+            }
+        }
+
+        function onMiniCalDayClick(iso) {
+            selectedCalDate = iso;
+            const d = parseISO(iso);
+            const isWknd = d ? (d.getDay() === 0 || d.getDay() === 6) : false;
+            const existingWork = draftCalendar.workdays.find(x => x.date === iso);
+            const existingHol = draftCalendar.holidays.find(x => x.date === iso);
+
+            if (isWknd) {
+                if (existingWork) {
+                    setDraftDayState(iso, 'normal');
+                } else {
+                    setDraftDayState(iso, 'workday', '特別稼働日');
+                }
+            } else {
+                if (existingHol) {
+                    setDraftDayState(iso, 'normal');
+                } else {
+                    setDraftDayState(iso, 'holiday', '会社休日');
+                }
+            }
+            renderMiniCalendar();
+        }
+
+        function renderSelectedCalDayEditor() {
+            const box = document.getElementById('calDayEditor');
+            if (!box) return;
+            if (!selectedCalDate) {
+                box.style.display = 'none';
+                return;
+            }
+            box.style.display = 'flex';
+            const d = parseISO(selectedCalDate);
+            const wdays = ['日', '月', '火', '水', '木', '金', '土'];
+            const w = d ? d.getDay() : 0;
+            const isWknd = w === 0 || w === 6;
+            const work = draftCalendar.workdays.find(x => x.date === selectedCalDate);
+            const hol = draftCalendar.holidays.find(x => x.date === selectedCalDate);
+
+            document.getElementById('calSelectedDateLabel').textContent = `${selectedCalDate} (${wdays[w]})`;
+            const kindEl = document.getElementById('calSelectedKindLabel');
+            const nameInput = document.getElementById('calSelectedNameInput');
+
+            if (work) {
+                kindEl.textContent = '現在: 特別稼働日';
+                nameInput.value = work.name || '';
+                nameInput.disabled = false;
+            } else if (hol) {
+                kindEl.textContent = '現在: 会社休日';
+                nameInput.value = hol.name || '';
+                nameInput.disabled = false;
+            } else {
+                kindEl.textContent = isWknd ? '現在: 通常休日（土日）' : '現在: 通常稼働日';
+                nameInput.value = '';
+                nameInput.disabled = true;
+            }
+        }
+
+        function updateSelectedCalDayName(val) {
+            if (!selectedCalDate) return;
+            const work = draftCalendar.workdays.find(x => x.date === selectedCalDate);
+            if (work) {
+                work.name = val;
+                return;
+            }
+            const hol = draftCalendar.holidays.find(x => x.date === selectedCalDate);
+            if (hol) {
+                hol.name = val;
+            }
+        }
+
+        function setSelectedCalDayMode(mode) {
+            if (!selectedCalDate) return;
+            const nameVal = document.getElementById('calSelectedNameInput').value.trim();
+            if (mode === 'holiday') {
+                setDraftDayState(selectedCalDate, 'holiday', nameVal || '会社休日');
+            } else if (mode === 'workday') {
+                setDraftDayState(selectedCalDate, 'workday', nameVal || '特別稼働日');
+            } else {
+                setDraftDayState(selectedCalDate, 'normal');
+            }
+            renderMiniCalendar();
+        }
+
+        async function applyJapanHolidays() {
+            const bounds = getCalPeriodBounds();
+            try {
+                const url = `/stella/api/holidays/japan?start_year=${bounds.startYear}&start_month=${bounds.startMonth}&end_year=${bounds.endYear}&end_month=${bounds.endMonth}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || '取得失敗');
+                const items = Array.isArray(data.holidays) ? data.holidays : [];
+                const workSet = new Set(draftCalendar.workdays.map(x => x.date));
+                const holMap = new Map(draftCalendar.holidays.map(x => [x.date, x.name || '']));
+                let added = 0;
+                items.forEach(h => {
+                    if (workSet.has(h.date)) return;
+                    if (!holMap.has(h.date)) {
+                        holMap.set(h.date, h.name || '祝日');
+                        added++;
+                    } else if (!holMap.get(h.date) && h.name) {
+                        holMap.set(h.date, h.name);
+                    }
+                });
+                draftCalendar.holidays = [...holMap.entries()]
+                    .map(([date, name]) => ({ date, name }))
+                    .sort((a, b) => a.date.localeCompare(b.date));
+                renderMiniCalendar();
+                showToast(`日本の祝日を反映しました（新規 ${added}件・未保存）`);
+            } catch (err) {
+                console.error(err);
+                showToast('日本の祝日の取得に失敗しました');
+            }
+        }
+
+        function resetPeriodCalendar() {
+            const bounds = getCalPeriodBounds();
+            const startISO = `${bounds.startYear}-${String(bounds.startMonth).padStart(2, '0')}-01`;
+            const endLast = new Date(bounds.endYear, bounds.endMonth, 0);
+            const endISO = fmtISO(endLast);
+            draftCalendar.holidays = draftCalendar.holidays.filter(x => x.date < startISO || x.date > endISO);
+            draftCalendar.workdays = draftCalendar.workdays.filter(x => x.date < startISO || x.date > endISO);
+            selectedCalDate = '';
+            renderMiniCalendar();
+            showToast('表示期間の設定をリセットしました（未保存）');
+        }
+
+        function triggerCalendarFileImport() {
+            const input = document.getElementById('calendarImportFile');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        async function handleCalendarFileImport(input) {
+            const file = input && input.files && input.files[0];
+            if (!file) return;
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const res = await fetch('/stella/api/holidays/import', { method: 'POST', body: formData });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    showOcrError(data.detail || `取込に失敗しました (HTTP ${res.status})`);
+                    return;
+                }
+                const inHol = Array.isArray(data.holidays) ? data.holidays : [];
+                const inWork = Array.isArray(data.workdays) ? data.workdays : [];
+                const targetFYs = new Set();
+                [...inHol, ...inWork].forEach(item => {
+                    if (item && item.date) targetFYs.add(getFiscalYearOfISO(item.date));
+                });
+
+                if (targetFYs.size > 0) {
+                    const sortedFYs = [...targetFYs].sort((a, b) => a - b);
+                    sortedFYs.forEach(fy => {
+                        const startISO = `${fy}-04-01`;
+                        const endISO = `${fy + 1}-03-31`;
+                        draftCalendar = mergeDraftCalendarForRange(inHol, inWork, startISO, endISO);
+                    });
+                    calViewMode = 'fiscal';
+                    calBaseYear = sortedFYs[0];
+                    document.getElementById('calModeFiscalBtn').classList.add('active');
+                    document.getElementById('calModeCalendarBtn').classList.remove('active');
+                    renderMiniCalendar();
+                    const fyLabels = sortedFYs.map(y => `${y}年度`).join('・');
+                    showOcrMessage(
+                        'ok',
+                        `会社カレンダーファイルを読み込みました（${escapeHtml(file.name)} / 対象: ${escapeHtml(fyLabels)}）`,
+                        `取込内容（会社休日 ${inHol.length}件 / 特別稼働日 ${inWork.length}件）を反映しました（他年度のデータは保持されます）。「保存して反映」を押すと確定します。`,
+                        data.warnings || []
+                    );
+                } else {
+                    renderMiniCalendar();
+                    showOcrMessage(
+                        'ok',
+                        `会社カレンダーファイルを読み込みました（${escapeHtml(file.name)}）`,
+                        `有効な日付データが見つかりませんでした。`,
+                        data.warnings || []
+                    );
+                }
+                showToast('会社カレンダーを取り込みました（未保存）');
+            } catch (err) {
+                console.error(err);
+                showOcrError('ファイル読込の通信に失敗しました。');
+            } finally {
+                input.value = '';
+            }
+        }
+
+        async function exportDraftCalendar(format) {
+            try {
+                const res = await fetch('/stella/api/holidays/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ format, calendar: draftCalendar }),
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    showToast(errData.detail || '出力に失敗しました');
+                    return;
+                }
+                const blob = await res.blob();
+                const disposition = res.headers.get('Content-Disposition') || '';
+                const match = disposition.match(/filename="?([^"]+)"?/);
+                const filename = match ? match[1] : `stella_holidays.${format}`;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast(`${format.toUpperCase()}ファイルを出力しました`);
+            } catch (err) {
+                console.error(err);
+                showToast('ファイル出力に失敗しました');
+            }
+        }
+
+        async function loadOcrCapabilities() {
+            if (ocrCapabilitiesLoaded) return;
+            try {
+                const res = await fetch('/stella/api/holidays/ocr-capabilities');
+                if (!res.ok) return;
+                const data = await res.json();
+                ocrCapabilitiesLoaded = true;
+                const badge = document.getElementById('ocrCapBadge');
+                if (badge) {
+                    const pdfLabel = data.pdfSupported ? 'PDF・画像対応' : '画像のみ対応';
+                    badge.textContent = `${data.model || 'gemma4:12b'} / ${pdfLabel}`;
+                }
+            } catch (_) {
+                // Ignore capability probe error
+            }
+        }
+
+        function clearOcrNotice() {
+            const box = document.getElementById('ocrSummaryBox');
+            if (box) {
+                box.className = 'import-notice';
+                box.style.marginBottom = '0';
+                box.innerHTML = '';
+            }
+            setOcrProgress(false, '', 0);
+        }
+
+        function showOcrError(msg) {
+            const box = document.getElementById('ocrSummaryBox');
+            if (!box) return;
+            box.className = 'import-notice show error';
+            box.style.marginBottom = '0';
+            box.innerHTML = `<div><strong>読取エラー:</strong> ${escapeHtml(msg)}</div>`;
+        }
+
+        function showOcrMessage(kind, title, subText, warnings = []) {
+            const box = document.getElementById('ocrSummaryBox');
+            if (!box) return;
+            box.className = `import-notice show ${kind}`;
+            box.style.marginBottom = '0';
+            const warnHtml = warnings.length
+                ? `<ul class="import-notice-warn">${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`
+                : '';
+            box.innerHTML = `
+                <div><strong>${title}</strong></div>
+                <div class="import-notice-sub" style="color: inherit; opacity: 0.9;">${subText}</div>
+                ${warnHtml}
+            `;
+        }
+
+        function setOcrProgress(show, text, pct) {
+            const wrap = document.getElementById('ocrProgressWrap');
+            const bar = document.getElementById('ocrProgressBar');
+            const txt = document.getElementById('ocrProgressText');
+            if (!wrap) return;
+            wrap.classList.toggle('show', Boolean(show));
+            if (bar) bar.style.width = `${Math.max(0, Math.min(100, pct || 0))}%`;
+            if (txt) txt.textContent = text || '';
+        }
+
+        function triggerOcrFilePicker() {
+            const inp = document.getElementById('ocrDocumentFile');
+            if (inp) {
+                inp.value = '';
+                inp.click();
+            }
+        }
+
+        function handleOcrFileInput(input) {
+            const file = input && input.files && input.files[0];
+            if (file) startOcrUpload(file);
+            if (input) input.value = '';
+        }
+
+        function handleOcrDrop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('dragover');
+            const file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+            if (file) startOcrUpload(file);
+        }
+
+        async function startOcrUpload(file) {
+            clearOcrNotice();
+            if (ocrPollTimer) {
+                clearInterval(ocrPollTimer);
+                ocrPollTimer = null;
+            }
+            setOcrProgress(true, `アップロード中: ${file.name}...`, 5);
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('hint', (document.getElementById('ocrHintInput').value || '').trim());
+            formData.append('target_year', String(calBaseYear));
+
+            try {
+                const res = await fetch('/stella/api/holidays/parse-document', {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    setOcrProgress(false, '', 0);
+                    showOcrError(data.detail || `解析の開始に失敗しました (HTTP ${res.status})`);
+                    return;
+                }
+                const jobId = data.jobId;
+                setOcrProgress(true, '解析ジョブを開始しました...', 10);
+                ocrPollTimer = setInterval(() => pollOcrJobStatus(jobId, file.name), 1200);
+            } catch (err) {
+                console.error(err);
+                setOcrProgress(false, '', 0);
+                showOcrError('サーバーとの通信に失敗しました。');
+            }
+        }
+
+        async function pollOcrJobStatus(jobId, filename) {
+            try {
+                const res = await fetch(`/stella/api/holidays/parse-document/${encodeURIComponent(jobId)}`);
+                const job = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    clearInterval(ocrPollTimer);
+                    ocrPollTimer = null;
+                    setOcrProgress(false, '', 0);
+                    showOcrError(job.detail || '解析ステータスの取得に失敗しました。');
+                    return;
+                }
+
+                setOcrProgress(true, job.progressText || '解析中...', job.progressPct || 20);
+                if (job.status === 'done' && job.result) {
+                    clearInterval(ocrPollTimer);
+                    ocrPollTimer = null;
+                    setOcrProgress(false, '', 0);
+
+                    const result = job.result;
+                    const inHol = Array.isArray(result.holidays) ? result.holidays : [];
+                    const inWork = Array.isArray(result.workdays) ? result.workdays : [];
+                    const period = result.period || {};
+                    const repStart = period.replaceStartDate || '';
+                    const repEnd = period.replaceEndDate || '';
+
+                    if (repStart && repEnd) {
+                        draftCalendar = mergeDraftCalendarForRange(inHol, inWork, repStart, repEnd);
+                    } else {
+                        draftCalendar = { holidays: inHol, workdays: inWork };
+                    }
+
+                    const isSingleMonth = result.overview && result.overview.calendarType === 'single_month';
+                    if (isSingleMonth && repStart) {
+                        if (calViewMode === 'fiscal') {
+                            calBaseYear = getFiscalYearOfISO(repStart);
+                        } else {
+                            calBaseYear = Number(repStart.slice(0, 4)) || calBaseYear;
+                        }
+                    } else if (period.startYear) {
+                        calViewMode = period.mode === 'calendar' ? 'calendar' : 'fiscal';
+                        calBaseYear = period.displayYear || period.startYear;
+                        document.getElementById('calModeFiscalBtn').classList.toggle('active', calViewMode === 'fiscal');
+                        document.getElementById('calModeCalendarBtn').classList.toggle('active', calViewMode === 'calendar');
+                    }
+                    renderMiniCalendar();
+
+                    const ver = result.verification || {};
+                    const isWarn = ver.status === 'mismatch';
+                    const rangeInfo = (repStart && repEnd) ? `・更新範囲 ${repStart}〜${repEnd}（他年度は保持）` : '';
+                    const title = `AI読取完了（${escapeHtml(filename)} / 今回検出: 休日 ${inHol.length}件・稼働 ${inWork.length}件${escapeHtml(rangeInfo)}）`;
+                    const sub = `${escapeHtml(ver.message || '')}<br>※ 他年度の登録データはそのまま保持されています。下のミニカレンダーで確認し、「保存して反映」を押してください。`;
+                    showOcrMessage(isWarn ? 'error' : 'ok', title, sub, result.warnings || []);
+                    showToast('AI読取が完了しました（未保存）');
+                } else if (job.status === 'error') {
+                    clearInterval(ocrPollTimer);
+                    ocrPollTimer = null;
+                    setOcrProgress(false, '', 0);
+                    showOcrError(job.error || 'AI解析中にエラーが発生しました。');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.addEventListener('paste', (e) => {
+            const modal = document.getElementById('settingsModal');
+            const calPane = document.getElementById('settingsPaneCalendar');
+            if (!modal || !modal.classList.contains('open') || !calPane || !calPane.classList.contains('active')) {
+                return;
+            }
+            const items = e.clipboardData && e.clipboardData.items;
+            if (!items) return;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type && items[i].type.startsWith('image/')) {
+                    const blob = items[i].getAsFile();
+                    if (blob) {
+                        e.preventDefault();
+                        const ext = blob.type.split('/')[1] || 'png';
+                        const file = new File([blob], `pasted_calendar.${ext}`, { type: blob.type });
+                        startOcrUpload(file);
+                        break;
+                    }
+                }
+            }
+        });
+
         function saveSettings() {
             syncDraftInputs();
             const cleaned = draftMembers.filter(m => m.id && m.name);
@@ -1696,8 +3569,12 @@
             }
             boardState.boardTitle = document.getElementById('boardTitleInput').value.trim() || '大江事業所メンバー';
             boardState.members = cleaned;
+            boardState.calendar = {
+                holidays: draftCalendar.holidays.map(x => ({ date: x.date, name: (x.name || '').trim() })),
+                workdays: draftCalendar.workdays.map(x => ({ date: x.date, name: (x.name || '').trim() })),
+            };
             closeSettingsModal();
-            persistBoard('ボード・メンバー設定を保存しました');
+            persistBoard('ボード・メンバー・休日設定を保存しました');
         }
 
         document.addEventListener('click', (e) => {
