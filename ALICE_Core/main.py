@@ -85,7 +85,12 @@ app.mount("/share", StaticFiles(directory=config.DIR_SHARE), name="share")
 # ==============================================================================
 # ALICE Navigators Plugin Auto-Mount
 # ==============================================================================
-NAVIGATORS_DIR = Path(__file__).resolve().parents[1] / "ALICE_Navigators"
+UI_DIR = Path(__file__).resolve().parents[1] / "ALICE_UI"
+NAVIGATORS_DIR = UI_DIR / "ALICE_Navigators"
+RABBIT_HOLE_IMAGES_DIR = UI_DIR / "Rabbit-Hole" / "images"
+
+if RABBIT_HOLE_IMAGES_DIR.is_dir():
+    app.mount("/rabbit-hole/assets", StaticFiles(directory=RABBIT_HOLE_IMAGES_DIR), name="rabbit-hole-assets")
 
 def _create_navigator_handler(html_file: Path, csp: str):
     async def _handler():
@@ -106,13 +111,6 @@ if NAVIGATORS_DIR.is_dir():
         if not nav_dir.is_dir():
             continue
         slug = nav_dir.name.lower()
-        if slug == "rabbithole":
-            # RabbitHole assets mount
-            images_dir = nav_dir / "images"
-            if images_dir.is_dir():
-                app.mount("/rabbit-hole/assets", StaticFiles(directory=images_dir), name="rabbit-hole-assets")
-            continue
-
         manifest_file = nav_dir / "navigator.json"
         index_file = nav_dir / "index.html"
         images_dir = nav_dir / "images"
