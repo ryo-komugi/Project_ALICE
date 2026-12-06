@@ -207,15 +207,15 @@ ALICE_Core/
 
 ## 10. Browser API
 
-ホーム画面は `https://project-alice.net/rabbit-hole` で提供します。ページと画像のソースは `ALICE_Navigators/RabbitHole/` です。`ALICE_Navigators/` 直下の各ナビゲーターディレクトリにある `navigator.json` を読み取り、利用可能な案内先をカード表示します。登録には `name`、`description`、`path` を設定し、任意で同一オリジンの `image` パスを指定します。Noel は `https://project-alice.net/noel`、議事録生成ナビゲーター Kureha は `https://project-alice.net/kureha` へ遷移します。ホーム画面は `/admin` と同じ起動スプラッシュの後、森のラビットホールをくぐる短い演出を表示し、演出はスキップできます。`/rabbit-hole`・Navigator画面・Noel APIは通常HTTPSを要求しますが、`ALICE_HTTP_ALLOWED_IPS` または `--http-allowed-ips` に列挙した接続元IPからのHTTPは許可されます。TLS 終端を Cloudflare Tunnel 等に任せる場合は、Core が信頼するプロキシから `X-Forwarded-Proto: https` を転送してください。ローカルで Core 自身に TLS 終端させる場合は、起動時に `--ssl-keyfile` と `--ssl-certfile` を両方指定します。例: `./start_alice_core.sh --ip 127.0.0.1 --port 8000 --ssl-keyfile /path/to/key.pem --ssl-certfile /path/to/cert.pem`。
+ホーム画面は `https://project-alice.net/rabbit-hole` で提供します。ページと画像のソースは `ALICE_UI/Rabbit-Hole/` です。`ALICE_UI/ALICE_Navigators/` 直下の各ナビゲーターディレクトリにある `navigator.json` を読み取り、利用可能な案内先をカード表示します。登録には `name`、`description`、`path` を設定し、任意で同一オリジンの `image` パスを指定します。Noel は `https://project-alice.net/noel`、議事録生成ナビゲーター Kureha は `https://project-alice.net/kureha` へ遷移します。ホーム画面は `/admin` と同じ起動スプラッシュの後、森のラビットホールをくぐる短い演出を表示し、演出はスキップできます。`/rabbit-hole`・Navigator画面・Noel APIは通常HTTPSを要求しますが、`ALICE_HTTP_ALLOWED_IPS` または `--http-allowed-ips` に列挙した接続元IPからのHTTPは許可されます。TLS 終端を Cloudflare Tunnel 等に任せる場合は、Core が信頼するプロキシから `X-Forwarded-Proto: https` を転送してください。ローカルで Core 自身に TLS 終端させる場合は、起動時に `--ssl-keyfile` と `--ssl-certfile` を両方指定します。例: `./start_alice_core.sh --ip 127.0.0.1 --port 8000 --ssl-keyfile /path/to/key.pem --ssl-certfile /path/to/cert.pem`。
 
 | Method / Path | 内容 |
 | :--- | :--- |
 | `GET /rabbit-hole` | Rabbit-Hole ホーム画面を返す。 |
-| `GET /rabbit-hole/api/navigators` | `ALICE_Navigators/` 内の有効な `navigator.json` を一覧で返す。 |
+| `GET /rabbit-hole/api/navigators` | `ALICE_UI/ALICE_Navigators/` 内の有効な `navigator.json` を一覧で返す。 |
 | `GET /kureha` | 音声をアップロードして議事録を生成・取得するナビゲーターを返す。 |
 
-Noel のブラウザー画面は `https://project-alice.net/noel`（ソース: `ALICE_Navigators/Noel/`）で提供し、画像は同じ Core インスタンスから配信します。Noel は文字起こし専用 UI として `/noel/api` 配下の匿名 API を使用し、`/admin` の管理者認証から分離しています。HTTPS 必須で、Cookie は HttpOnly / Secure / SameSite=Strict の host-only 設定です。セッションは Job の分離用で、本人確認には使いません。
+Noel のブラウザー画面は `https://project-alice.net/noel`（ソース: `ALICE_UI/ALICE_Navigators/Noel/`）で提供し、画像は同じ Core インスタンスから配信します。Noel は文字起こし専用 UI として `/noel/api` 配下の匿名 API を使用し、`/admin` の管理者認証から分離しています。HTTPS 必須で、Cookie は HttpOnly / Secure / SameSite=Strict の host-only 設定です。セッションは Job の分離用で、本人確認には使いません。
 
 | Method / Path | 内容 |
 | :--- | :--- |
