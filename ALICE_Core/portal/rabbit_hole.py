@@ -7,8 +7,9 @@ from fastapi import APIRouter
 from fastapi.responses import FileResponse
 
 router = APIRouter(tags=["Rabbit-Hole"])
-NAVIGATORS_DIR = Path(__file__).resolve().parents[2] / "ALICE_Navigators"
-RABBIT_HOLE_DIR = NAVIGATORS_DIR / "RabbitHole"
+UI_DIR = Path(__file__).resolve().parents[2] / "ALICE_UI"
+NAVIGATORS_DIR = UI_DIR / "ALICE_Navigators"
+RABBIT_HOLE_DIR = UI_DIR / "Rabbit-Hole"
 RABBIT_HOLE_PAGE = RABBIT_HOLE_DIR / "index.html"
 FOREST_PREVIEW_PAGE = RABBIT_HOLE_DIR / "forest_preview.html"
 RABBIT_HOLE_MANIFEST = RABBIT_HOLE_DIR / "manifest.json"
