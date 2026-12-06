@@ -229,7 +229,7 @@ Job の `user_id` は署名済みセッション Cookie から導出し、Cookie
 
 ### Echo（匿名の公開投書箱）
 
-Rabbit-HoleのEchoブロックから `/echo` にアクセスできます。アカウントなしで、誰でも400文字までの投書を投稿し、公開投稿の一覧・本文検索を利用できます。管理者向けのカテゴリ管理は `/admin/feedback` に残しています。以前の非公開投稿は公開一覧に表示しません。公開ルートには `/echo` 配下も含めてください。保存先・AI設定・匿名性・連投制限の詳細は [ALICE_Feedback/README.md](../ALICE_Feedback/README.md) を参照してください。
+Echoの画面ソースは `ALICE_UI/ALICE_Navigators/Echo/` です。Rabbit-HoleのEchoブロックから `/echo` にアクセスできます。アカウントなしで、誰でも400文字までの投書を投稿し、公開投稿の一覧・本文検索を利用できます。管理者向けのカテゴリ管理は `/admin/feedback` に残しています。以前の非公開投稿は公開一覧に表示しません。公開ルートには `/echo` 配下も含めてください。保存先・AI設定・匿名性・連投制限の詳細は [ALICE_Feedback/README.md](../ALICE_Feedback/README.md) を参照してください。
 
 Kureha はNoelの文字起こし画面とは別の `/kureha/api` を利用します。共通のジョブ処理を呼び出しますが、KurehaからのAPI応答URLも `/kureha/api` 配下になります。
 

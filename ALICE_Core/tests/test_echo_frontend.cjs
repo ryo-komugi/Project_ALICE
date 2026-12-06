@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 const { webcrypto } = require('node:crypto');
-const html = fs.readFileSync(path.join(__dirname, '../../ALICE_Navigators/Echo/index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '../../ALICE_UI/ALICE_Navigators/Echo/index.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function setup(secure = false) {
