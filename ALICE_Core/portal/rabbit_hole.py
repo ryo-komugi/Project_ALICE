@@ -104,30 +104,44 @@ async def list_navigators():
     return {"navigators": navigators}
 
 
+def _classify_job_navigator(job) -> str:
+    """Classify a queued or running Core job as 'kureha' or 'noel'."""
+    wf = [str(s).lower() for s in (getattr(job, "workflow", None) or [])]
+    if "minutes" in wf or "summary" in wf:
+        return "kureha"
+    return "noel"
+
+
 @router.get("/rabbit-hole/api/queue-status", include_in_schema=False)
 async def rabbit_hole_queue_status():
     """Return the real-time queue status of ALICE Core."""
     try:
         from hub.container import core_worker, job_queue
         current = core_worker.current_job if core_worker else None
-        queued_count = job_queue.size() if job_queue else 0
+        queued_jobs = list(job_queue.get_queued_jobs()) if job_queue else []
+        queued_count = len(queued_jobs)
     except Exception:
         current = None
+        queued_jobs = []
         queued_count = 0
+
+    active_jobs = ([current] if current is not None else []) + queued_jobs
+    noel_waiting = sum(1 for j in active_jobs if _classify_job_navigator(j) == "noel")
+    kureha_waiting = sum(1 for j in active_jobs if _classify_job_navigator(j) == "kureha")
 
     is_busy = current is not None
     total_waiting = (1 if is_busy else 0) + queued_count
 
     if total_waiting == 0:
-        message = "ただ今、待ちなし！（すぐ作れるよ✨）"
-    elif total_waiting == 1 and is_busy and queued_count == 0:
-        message = "ただ今、1件処理中！（もう少し待ってね⏰）"
+        message = "ただ今、待ちなし！すぐ使えるよ"
     else:
-        message = f"ただ今、{total_waiting}件待ちです（順番に案内中🍵）"
+        message = "ただ今、順番にご案内中！"
 
     return {
         "is_busy": is_busy,
         "queue_length": queued_count,
         "total_waiting": total_waiting,
+        "noel_waiting": noel_waiting,
+        "kureha_waiting": kureha_waiting,
         "message": message,
     }

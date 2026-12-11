@@ -68,21 +68,33 @@
             line-height: 1;
         }
 
-        .portal-title-logo {
-            width: 0.82em;
-            height: 0.82em;
+        .portal-title-logo-wrap {
+            width: 1.08em;
+            height: 1.08em;
             border-radius: 0.22em;
             border: 2px solid rgba(56, 189, 248, 0.65);
             box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
-            object-fit: cover;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             vertical-align: middle;
             flex-shrink: 0;
+            background: #ffffff;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .portal-title-logo:hover {
+        .portal-title-logo-wrap:hover {
             transform: scale(1.08);
             box-shadow: 0 6px 24px rgba(56, 189, 248, 0.55);
+        }
+
+        .portal-title-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.2);
+            display: block;
         }
 
         .intro {
@@ -464,14 +476,6 @@
             pointer-events: auto;
         }
 
-        @media (max-width: 768px) {
-            .rabbit-queue-widget {
-                top: 14px;
-                right: 14px;
-                scale: 0.85;
-                transform-origin: top right;
-            }
-        }
 
         .speech-bubble {
             position: relative;
@@ -544,14 +548,48 @@
             line-height: 1.45;
         }
 
+        .queue-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-bottom: 5px;
+        }
+        .queue-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 14px;
+            font-size: 12.5px;
+            line-height: 1.35;
+        }
+        .queue-nav {
+            font-weight: 700;
+            color: #e2e8f0;
+            min-width: 52px;
+            text-align: left;
+        }
+        .queue-val {
+            font-weight: 700;
+            color: #6ee7b7;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .queue-val.busy { color: #fde047; }
+        .queue-val.queued { color: #fdba74; }
+
         .speech-sub {
-            font-size: 14px;
-            font-weight: normal;
-            color: #7dd3fc;
+            display: block;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid rgba(148, 163, 184, 0.28);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #a5f3fc;
         }
 
-        .sub-warn { color: #fde047; }
-        .sub-busy { color: #fdba74; }
+        .sub-warn { color: #fef08a; }
+        .sub-busy { color: #fed7aa; }
 
         .rabbit-character {
             position: relative;
@@ -626,36 +664,106 @@
             animation: sparkle-shine 4.2s ease-in-out infinite;
         }
     
+
+        .rabbit-mobile-badge {
+            display: none;
+            position: absolute;
+            bottom: 2px;
+            left: -2px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 4px;
+            border-radius: 999px;
+            border: 2px solid rgba(15, 23, 42, 0.95);
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .eyebrow,
+            .portal-heading {
+                padding-right: 64px;
+            }
+
+            .rabbit-queue-widget {
+                top: 12px;
+                right: 12px;
+                gap: 8px;
+                align-items: flex-start;
+                scale: 1;
+            }
+
+            .rabbit-character {
+                width: 54px;
+                height: 70px;
+            }
+
+            .rabbit-mobile-badge {
+                display: inline-flex;
+            }
+
+            .speech-bubble {
+                opacity: 0;
+                transform: scale(0.95);
+                transform-origin: top right;
+                pointer-events: none;
+                animation: none;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+                max-width: calc(100vw - 88px);
+                margin-top: 2px;
+            }
+
+            .speech-bubble::after {
+                top: 22px;
+                transform: none;
+            }
+
+            .rabbit-queue-widget.mobile-open .speech-bubble {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+        }
     </style>
 </head>
 <body>
     <main class="home-shell">
 
-    <!-- Rabbit Queue Widget (PC画面右上) -->
-    <div id="rabbit-queue-widget" class="rabbit-queue-widget" title="ALICE Rabbit（クリックでぴょこん！）" onclick="hopRabbit()">
-        <div id="rabbit-bubble" class="speech-bubble">
+    <!-- Rabbit Queue Widget (PC画面右上 / スマホはタップで開閉) -->
+    <div id="rabbit-queue-widget" class="rabbit-queue-widget" title="ALICE Rabbit（クリックでぴょこん！）">
+        <div id="rabbit-bubble" class="speech-bubble" onclick="event.stopPropagation()">
             <div class="bubble-header">
                 <span id="status-dot" class="status-dot dot-online"></span>
                 <span class="status-title">ALICE STATUS</span>
             </div>
             <div id="speech-text" class="speech-body">
-                ただ今、待ちなし！<br><span class="speech-sub">（すぐ作れるよ✨）</span>
+                <div class="queue-rows">
+                    <div class="queue-row"><span class="queue-nav">Noel</span><span class="queue-val">待ちなし</span></div>
+                    <div class="queue-row"><span class="queue-nav">Kureha</span><span class="queue-val">待ちなし</span></div>
+                </div>
+                <span class="speech-sub">ただ今、待ちなし！すぐ使えるよ</span>
             </div>
         </div>
-        <div class="rabbit-character">
+        <div class="rabbit-character" onclick="onRabbitTap(event)">
             <div id="rabbit-mover" class="rabbit-body-layer">
                 <img src="/rabbit-hole/assets/alice_rabbit_white.png" class="rabbit-base-img" alt="ALICE Rabbit">
                 <img src="/rabbit-hole/assets/alice_rabbit_white.png" class="rabbit-ears-layer" alt="ALICE Rabbit Ears">
                 <div class="rabbit-eyelid"></div>
                 <div class="rabbit-sparkle">✦</div>
             </div>
+            <span id="rabbit-mobile-badge" class="rabbit-mobile-badge dot-online" aria-hidden="true"></span>
         </div>
     </div>
 
         <p class="eyebrow">A way into Project ALICE</p>
         <h1 class="portal-heading">
             <span>Rabbit-Hole</span>
-            <img src="/static/admin/alice_logo.jpg" alt="ALICE" class="portal-title-logo">
+            <span class="portal-title-logo-wrap"><img src="/static/admin/alice_logo.jpg" alt="ALICE" class="portal-title-logo"></span>
         </h1>
         <p class="intro">不思議の国へようこそ。個性豊かなナビゲーターが、あなたの旅をサポートします。</p>
 
@@ -877,24 +985,67 @@
                 const data = await res.json();
                 const textEl = document.getElementById("speech-text");
                 const dotEl = document.getElementById("status-dot");
+                const mobileBadge = document.getElementById("rabbit-mobile-badge");
                 if (!textEl || !dotEl) return;
 
-                if (data.total_waiting === 0) {
-                    textEl.innerHTML = 'ただ今、待ちなし！<br><span class="speech-sub">（すぐ作れるよ✨）</span>';
+                const noelWaiting = Number(data.noel_waiting ?? 0);
+                const kurehaWaiting = Number(data.kureha_waiting ?? 0);
+                const totalWaiting = Number(data.total_waiting ?? (noelWaiting + kurehaWaiting));
+
+                const fmtVal = (n) => n === 0 ? '待ちなし' : `${n}件待ち`;
+                const clsVal = (n) => n === 0 ? 'queue-val' : (n === 1 ? 'queue-val busy' : 'queue-val queued');
+
+                let subHtml = '<span class="speech-sub">ただ今、待ちなし！すぐ使えるよ</span>';
+                if (totalWaiting === 0) {
                     dotEl.className = "status-dot dot-online";
-                } else if (data.total_waiting === 1 && data.is_busy) {
-                    textEl.innerHTML = 'ただ今、1件処理中！<br><span class="speech-sub sub-warn">（もう少し待ってね⏰）</span>';
+                    if (mobileBadge) {
+                        mobileBadge.className = "rabbit-mobile-badge dot-online";
+                        mobileBadge.textContent = "";
+                    }
+                } else if (totalWaiting === 1 && data.is_busy) {
+                    subHtml = '<span class="speech-sub sub-warn">ただ今、順番にご案内中！</span>';
                     dotEl.className = "status-dot dot-busy";
+                    if (mobileBadge) {
+                        mobileBadge.className = "rabbit-mobile-badge dot-busy";
+                        mobileBadge.textContent = "1";
+                    }
                 } else {
-                    textEl.innerHTML = `ただ今、${data.total_waiting}件待ちです<br><span class="speech-sub sub-busy">（順番に案内中🍵）</span>`;
+                    subHtml = '<span class="speech-sub sub-busy">ただ今、順番にご案内中！</span>';
                     dotEl.className = "status-dot dot-queued";
+                    if (mobileBadge) {
+                        mobileBadge.className = "rabbit-mobile-badge dot-queued";
+                        mobileBadge.textContent = String(totalWaiting);
+                    }
                 }
+
+                textEl.innerHTML =
+                    `<div class="queue-rows">` +
+                        `<div class="queue-row"><span class="queue-nav">Noel</span><span class="${clsVal(noelWaiting)}">${fmtVal(noelWaiting)}</span></div>` +
+                        `<div class="queue-row"><span class="queue-nav">Kureha</span><span class="${clsVal(kurehaWaiting)}">${fmtVal(kurehaWaiting)}</span></div>` +
+                    `</div>` +
+                    subHtml;
             } catch (e) {
                 console.warn("Queue status fetch failed:", e);
             }
         }
         updateQueueStatus();
         setInterval(updateQueueStatus, 5000);
+
+        function onRabbitTap(event) {
+            if (event) event.stopPropagation();
+            const widget = document.getElementById("rabbit-queue-widget");
+            if (widget && window.matchMedia("(max-width: 768px)").matches) {
+                widget.classList.toggle("mobile-open");
+            }
+            hopRabbit();
+        }
+
+        document.addEventListener("click", (e) => {
+            const widget = document.getElementById("rabbit-queue-widget");
+            if (widget && widget.classList.contains("mobile-open") && !widget.contains(e.target)) {
+                widget.classList.remove("mobile-open");
+            }
+        });
 
         function hopRabbit() {
             const mover = document.getElementById("rabbit-mover");
