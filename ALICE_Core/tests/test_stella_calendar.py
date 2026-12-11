@@ -170,7 +170,7 @@ async def test_stella_board_calendar_backward_compat_and_endpoints(tmp_path: Pat
     legacy_file.write_text(
         json.dumps({
             "boardTitle": "Legacy",
-            "members": [{"id": "EMP001", "name": "浅野 拓哉", "dept": "第1設計G", "title": "SL"}],
+            "members": [{"id": "EMP001", "name": "田中 健太", "dept": "開発1課", "title": "担当"}],
             "cellEntries": {},
             "deadlines": [],
         }),
@@ -182,11 +182,11 @@ async def test_stella_board_calendar_backward_compat_and_endpoints(tmp_path: Pat
 
     # Save with HOLIDAY_WORK entry & company calendar
     payload = stella.StellaBoardPayload(
-        boardTitle="大江事業所メンバー",
-        members=[stella.StellaMember(id="EMP001", name="浅野 拓哉", dept="第1設計G", title="SL")],
+        boardTitle="職場メンバー",
+        members=[stella.StellaMember(id="EMP001", name="田中 健太", dept="開発1課", title="担当")],
         cellEntries={
             "EMP001_2026-12-05": [
-                stella.StellaCellEntry(id="e1", code="HOLIDAY_WORK", time="09:00", place="大江"),
+                stella.StellaCellEntry(id="e1", code="HOLIDAY_WORK", time="09:00", place="本社"),
             ],
         },
         deadlines=[],
@@ -201,8 +201,8 @@ async def test_stella_board_calendar_backward_compat_and_endpoints(tmp_path: Pat
 
     # Saving without calendar preserves existing calendar
     payload_no_cal = stella.StellaBoardPayload(
-        boardTitle="大江事業所メンバー",
-        members=[stella.StellaMember(id="EMP001", name="浅野 拓哉", dept="第1設計G", title="SL")],
+        boardTitle="職場メンバー",
+        members=[stella.StellaMember(id="EMP001", name="田中 健太", dept="開発1課", title="担当")],
         cellEntries={},
         deadlines=[],
     )

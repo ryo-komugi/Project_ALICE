@@ -92,7 +92,7 @@ class StellaCalendarPayload(BaseModel):
 
 
 class StellaBoardPayload(BaseModel):
-    boardTitle: str = Field(default="大江事業所メンバー", min_length=1, max_length=80)
+    boardTitle: str = Field(default="職場メンバー", min_length=1, max_length=80)
     members: list[StellaMember] = Field(default_factory=list)
     cellEntries: dict[str, list[StellaCellEntry]] = Field(default_factory=dict)
     deadlines: list[StellaDeadline] = Field(default_factory=list)
@@ -134,23 +134,23 @@ def _default_board() -> dict[str, Any]:
     d4 = (monday + timedelta(days=4)).isoformat()
 
     return {
-        "boardTitle": "大江事業所メンバー",
+        "boardTitle": "職場メンバー",
         "members": [
-            {"id": "EMP001", "name": "水野 高之", "dept": "所長室", "title": "副所長"},
-            {"id": "EMP002", "name": "野津 誓吾", "dept": "第1設計G", "title": "G長"},
-            {"id": "EMP003", "name": "西尾 澪", "dept": "第1設計G", "title": "GL"},
-            {"id": "EMP004", "name": "成瀬 玲志", "dept": "第1設計G", "title": "SL"},
-            {"id": "EMP005", "name": "浅野 拓哉", "dept": "第1設計G", "title": "SL"},
+            {"id": "EMP001", "name": "山田 太郎", "dept": "管理部", "title": "部長"},
+            {"id": "EMP002", "name": "佐藤 花子", "dept": "開発1課", "title": "課長"},
+            {"id": "EMP003", "name": "鈴木 一郎", "dept": "開発1課", "title": "主任"},
+            {"id": "EMP004", "name": "高橋 美咲", "dept": "開発1課", "title": "担当"},
+            {"id": "EMP005", "name": "田中 健太", "dept": "開発2課", "title": "担当"},
         ],
         "cellEntries": {
-            f"EMP001_{d0}": [{"id": "e1", "code": "BUSINESS", "time": "", "place": "大阪支社"}],
-            f"EMP001_{d1}": [{"id": "e2", "code": "BUSINESS", "time": "", "place": "大阪支社"}],
+            f"EMP001_{d0}": [{"id": "e1", "code": "BUSINESS", "time": "", "place": "支社"}],
+            f"EMP001_{d1}": [{"id": "e2", "code": "BUSINESS", "time": "", "place": "支社"}],
             f"EMP002_{d0}": [
                 {"id": "e3", "code": "REMOTE", "time": "AM", "place": ""},
                 {"id": "e4", "code": "DIRECT_OUT", "time": "13:00", "place": "本社"},
             ],
             f"EMP003_{d2}": [{"id": "e5", "code": "VACATION", "time": "", "place": ""}],
-            f"EMP004_{d3}": [{"id": "e6", "code": "DIRECT_IN", "time": "09:30", "place": "小牧工場"}],
+            f"EMP004_{d3}": [{"id": "e6", "code": "DIRECT_IN", "time": "09:30", "place": "客先"}],
             f"EMP005_{d1}": [{"id": "e7", "code": "DIRECT_OUT", "time": "13:00", "place": "本社"}],
             f"EMP005_{d4}": [{"id": "e8", "code": "PM_OFF", "time": "", "place": ""}],
         },
@@ -251,7 +251,7 @@ async def save_stella_board(payload: StellaBoardPayload):
             calendar_data = normalize_calendar_data(existing.get("calendar"))
 
         data = {
-            "boardTitle": payload.boardTitle.strip() or "大江事業所メンバー",
+            "boardTitle": payload.boardTitle.strip() or "職場メンバー",
             "members": [
                 {
                     "id": m.id.strip(),

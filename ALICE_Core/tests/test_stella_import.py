@@ -59,8 +59,8 @@ def _build_custom_xlsx(shared_strings_xml: str, sheet_xml: str, sheet_name: str 
 
 def test_xlsx_export_and_import_roundtrip():
     members = [
-        {"id": "00123", "name": "浅野 拓哉", "dept": "第1設計G", "title": "SL"},
-        {"id": "EMP002", "name": "野津 誓吾", "dept": "第1設計G", "title": "G長"},
+        {"id": "00123", "name": "田中 健太", "dept": "開発1課", "title": "担当"},
+        {"id": "EMP002", "name": "佐藤 花子", "dept": "開発1課", "title": "課長"},
     ]
     xlsx_bytes = export_members_xlsx(members)
     result = parse_member_file("members.xlsx", xlsx_bytes)
@@ -73,8 +73,8 @@ def test_xlsx_export_and_import_roundtrip():
 
 def test_csv_export_and_import_roundtrip_and_cp932():
     members = [
-        {"id": "00123", "name": "水野 高之", "dept": "所長室", "title": "副所長"},
-        {"id": "EMP004", "name": "成瀬 玲志", "dept": "第1設計G", "title": "SL"},
+        {"id": "00123", "name": "山田 太郎", "dept": "管理部", "title": "部長"},
+        {"id": "EMP004", "name": "高橋 美咲", "dept": "開発1課", "title": "担当"},
     ]
     csv_bytes = export_members_csv(members)
     assert csv_bytes.startswith(b"\xef\xbb\xbf")
@@ -83,9 +83,9 @@ def test_csv_export_and_import_roundtrip_and_cp932():
     assert result.members == members
 
     # Shift-JIS (CP932) + alias headers + extra column
-    sjis_csv = "社員番号,名前,部署,備考,職位\r\n1001,山田 太郎,第2設計G,メモ,課長\r\n".encode("cp932")
+    sjis_csv = "社員番号,名前,部署,備考,職位\r\n1001,山田 太郎,開発2課,メモ,課長\r\n".encode("cp932")
     res_sjis = parse_member_file("roster.csv", sjis_csv)
-    assert res_sjis.members == [{"id": "1001", "name": "山田 太郎", "dept": "第2設計G", "title": "課長"}]
+    assert res_sjis.members == [{"id": "1001", "name": "山田 太郎", "dept": "開発2課", "title": "課長"}]
 
 
 def test_xlsx_strips_japanese_phonetic_and_handles_sparse_cells_and_split_names():
@@ -98,10 +98,10 @@ def test_xlsx_strips_japanese_phonetic_and_handles_sparse_cells_and_split_names(
         '<si><t>名</t></si>'
         '<si><t>グループ</t></si>'
         '<si><t>役職</t></si>'
-        '<si><t>浅野</t><rPh sb="0" eb="2"><t>アサノ</t></rPh></si>'
-        '<si><t>拓哉</t><rPh sb="0" eb="2"><t>タクヤ</t></rPh></si>'
-        '<si><t>第1設計G</t></si>'
-        '<si><t>SL</t></si>'
+        '<si><t>田中</t><rPh sb="0" eb="2"><t>タナカ</t></rPh></si>'
+        '<si><t>健太</t><rPh sb="0" eb="2"><t>ケンタ</t></rPh></si>'
+        '<si><t>開発1課</t></si>'
+        '<si><t>担当</t></si>'
         '</sst>'
     )
     sheet = (
@@ -128,7 +128,7 @@ def test_xlsx_strips_japanese_phonetic_and_handles_sparse_cells_and_split_names(
     xlsx_bytes = _build_custom_xlsx(sst, sheet, sheet_name="社員一覧")
     res = parse_member_file("custom.xlsx", xlsx_bytes)
     assert res.sheet_name == "社員一覧"
-    assert res.members == [{"id": "1001", "name": "浅野 拓哉", "dept": "", "title": "SL"}]
+    assert res.members == [{"id": "1001", "name": "田中 健太", "dept": "", "title": "担当"}]
 
 
 def test_import_validation_errors():
@@ -166,9 +166,9 @@ async def test_stella_endpoints_import_export_and_id_tracking(tmp_path: Path, mo
     # Import reordered/updated CSV via endpoint (preview only, must not mutate saved board)
     reordered_csv = (
         "社員ID,氏名,所属,役職\n"
-        "EMP005,浅野 拓哉,第2設計G,GL\n"
-        "EMP001,水野 高之,所長室,所長\n"
-        "EMP999,新入 社員,第1設計G,担当\n"
+        "EMP005,田中 健太,開発2課,主任\n"
+        "EMP001,山田 太郎,管理部,所長\n"
+        "EMP999,新入 社員,開発1課,担当\n"
     ).encode("utf-8-sig")
     upload = UploadFile(filename="update.csv", file=io.BytesIO(reordered_csv))
     imp_data = await stella.import_stella_members(upload)
