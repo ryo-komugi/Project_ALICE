@@ -13,6 +13,13 @@ from fastapi import APIRouter, File, Form, HTTPException, Query, Response, Uploa
 from pydantic import BaseModel, Field
 
 import config
+from portal.stella_ai_input import (
+    MAX_AI_AUDIO_BYTES,
+    StellaAiInputError,
+    get_ai_job,
+    start_audio_parse_job,
+    start_text_parse_job,
+)
 from portal.stella_calendar import (
     compute_japan_holidays_for_range,
     export_calendar_csv,
@@ -100,6 +107,11 @@ class StellaMemberExportPayload(BaseModel):
 class StellaCalendarExportPayload(BaseModel):
     format: str = Field(default="xlsx", pattern="^(xlsx|csv)$")
     calendar: StellaCalendarPayload | None = None
+
+
+class StellaAiParseTextPayload(BaseModel):
+    text: str = Field(..., min_length=1, max_length=2000)
+    defaultMemberId: str = Field(default="", max_length=40)
 
 
 def _board_file_path() -> Path:
@@ -412,6 +424,56 @@ async def start_stella_calendar_ocr(
 async def poll_stella_calendar_ocr(job_id: str):
     """Return status and parsed result for a calendar OCR job."""
     job = get_ocr_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="解析ジョブが見つかりません（有効期限切れの可能性があります）。")
+    return job
+
+
+@router.post("/stella/api/ai-input/parse-text", status_code=202, include_in_schema=False)
+async def start_stella_ai_text_parse(payload: StellaAiParseTextPayload):
+    """Start an async AI schedule/deadline extraction job from natural-language text."""
+    with _LOCK:
+        board = _load_board()
+    try:
+        job_id = start_text_parse_job(
+            text=payload.text,
+            default_member_id=payload.defaultMemberId,
+            board_snapshot=board,
+        )
+    except StellaAiInputError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return {"jobId": job_id, "status": "queued"}
+
+
+@router.post("/stella/api/ai-input/parse-audio", status_code=202, include_in_schema=False)
+async def start_stella_ai_audio_parse(
+    file: UploadFile = File(...),
+    defaultMemberId: str = Form(default=""),
+):
+    """Start an async AI schedule/deadline extraction job from uploaded/recorded audio."""
+    raw_bytes = await file.read(MAX_AI_AUDIO_BYTES + 1)
+    if len(raw_bytes) > MAX_AI_AUDIO_BYTES:
+        raise HTTPException(status_code=400, detail="音声ファイルサイズが上限（15MB）を超えています。")
+    with _LOCK:
+        board = _load_board()
+    try:
+        job_id = start_audio_parse_job(
+            filename=file.filename or "recording.webm",
+            raw_bytes=raw_bytes,
+            default_member_id=defaultMemberId,
+            board_snapshot=board,
+        )
+    except StellaAiInputError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    return {"jobId": job_id, "status": "queued"}
+
+
+@router.get("/stella/api/ai-input/jobs/{job_id}", include_in_schema=False)
+async def poll_stella_ai_input_job(job_id: str):
+    """Return status and extracted entries/deadlines for an AI input job."""
+    job = get_ai_job(job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="解析ジョブが見つかりません（有効期限切れの可能性があります）。")
     return job

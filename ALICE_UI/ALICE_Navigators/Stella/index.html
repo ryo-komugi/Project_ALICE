@@ -189,11 +189,24 @@
             margin-bottom: 20px;
         }
 
+        .btn-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            display: block;
+        }
+        .modal-title-with-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .alice-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 22px;
+            gap: 7px;
+            padding: 10px 20px;
             font-size: 14px;
             font-weight: 700;
             color: #ffffff;
@@ -215,6 +228,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
             padding: 10px 18px;
             font-size: 13.5px;
             font-weight: 600;
@@ -1524,7 +1538,193 @@
             .member-row-actions { grid-column: 1 / -1; justify-content: flex-end; padding-top: 2px; }
             .mini-cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-    </style>
+    
+        /* AI入力モーダル */
+        #aiInputModal .modal-dialog {
+            width: min(720px, 100%);
+        }
+        .ai-input-textarea {
+            resize: vertical;
+            min-height: 78px;
+            line-height: 1.5;
+            font-family: inherit;
+        }
+        .ai-input-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .ai-status-text {
+            font-size: 12px;
+            color: #93c5fd;
+            margin-left: auto;
+        }
+        .ai-status-text.error {
+            color: #fca5a5;
+        }
+        .ai-preview-section {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .ai-preview-section.show {
+            display: flex;
+        }
+        .ai-preview-group-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .ai-preview-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .ai-preview-row {
+            display: grid;
+            grid-template-columns: 22px 130px 132px 92px 74px 1fr;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 8px;
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .ai-preview-dl-row {
+            display: grid;
+            grid-template-columns: 22px 140px 1fr;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 8px;
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .ai-preview-row .p-input,
+        .ai-preview-dl-row .p-input {
+            padding: 5px 7px;
+            font-size: 12px;
+        }
+        .ai-preview-empty {
+            font-size: 12px;
+            color: #94a3b8;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.3);
+        }
+        .ai-mode-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #aiInputModal[data-mode="voice"] .ai-text-only {
+            display: none;
+        }
+        #aiInputModal[data-mode="text"] .ai-voice-only {
+            display: none;
+        }
+        .ai-voice-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 14px;
+            border-radius: 12px;
+            background: rgba(2, 6, 23, 0.46);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            text-align: center;
+        }
+        .ai-voice-panel .alice-btn-voice {
+            padding: 11px 22px;
+            font-size: 14px;
+        }
+        .ai-voice-panel .ai-voice-hint {
+            margin-left: 0;
+        }
+        .ai-voice-panel .ai-status-text {
+            margin-left: 0;
+            min-height: 18px;
+        }
+        .ai-transcript-box {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ai-transcript-box.show {
+            display: flex;
+        }
+        .alice-btn-voice {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: rgba(14, 116, 144, 0.35);
+            color: #e0f2fe;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+        .alice-btn-voice:hover:not(:disabled) {
+            background: rgba(14, 116, 144, 0.55);
+            border-color: rgba(56, 189, 248, 0.75);
+        }
+        .alice-btn-voice:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .alice-btn-voice.recording {
+            border-color: rgba(248, 113, 113, 0.75);
+            background: rgba(185, 28, 28, 0.48);
+            color: #fee2e2;
+        }
+        .ai-voice-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            display: inline-block;
+        }
+        .alice-btn-voice.recording .ai-voice-dot {
+            background: #f87171;
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.28);
+            animation: aiPulseDot 1.1s ease-in-out infinite;
+        }
+        @keyframes aiPulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.82); }
+        }
+        .ai-voice-hint {
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-left: auto;
+        }
+        .ai-voice-hint.recording {
+            color: #fecaca;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+        @media (max-width: 720px) {
+            .ai-preview-row {
+                grid-template-columns: 22px 1fr 1fr;
+            }
+            .ai-preview-dl-row {
+                grid-template-columns: 22px 1fr;
+            }
+        }
+</style>
 </head>
 <body>
     <!-- タイトルバー (Noel / Kureha 完全統一) -->
@@ -1551,7 +1751,23 @@
             <h2 class="character-name">Stella</h2>
             <p class="intro">職場メンバーの動静（在宅・出張・外出・直行/直退・休暇）と共通の締切を共有します。下のボードやカレンダーから登録すると全員の画面に反映されます。</p>
             <div class="hero-actions">
-                <button type="button" class="alice-btn" onclick="openDeadlineModal()">共有締切を追加</button>
+                <button type="button" class="alice-btn" onclick="openAiInputModal('voice')">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                        <path d="M5 10a7 7 0 0 0 14 0"></path>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                    </svg>
+                    <span>音声で入力</span>
+                </button>
+                <button type="button" class="alice-btn" onclick="openAiInputModal('text')">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span>文章で入力</span>
+                </button>
+                <button type="button" class="alice-btn-sub" onclick="openDeadlineModal()">共有締切を追加</button>
                 <button type="button" class="alice-btn-sub" onclick="openSettingsModal()">ボード・メンバー・休日設定</button>
                 <button type="button" class="alice-btn-sub" onclick="fetchBoard(true)">最新に更新</button>
             </div>
@@ -1689,6 +1905,73 @@
 
         <div class="palette-footer">
             <button type="button" id="paletteClearBtn" class="btn-clear-cell" onclick="clearCell()">出社（全クリア）に戻す</button>
+        </div>
+    </div>
+
+    <!-- AI音声・文章入力モーダル -->
+    <div id="aiInputModal" class="modal-overlay" data-mode="voice" onclick="if(event.target===this) closeAiInputModal()">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="aiModalTitle" class="modal-title modal-title-with-icon"></h3>
+                <button type="button" class="palette-close" onclick="closeAiInputModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label class="form-label" for="aiDefaultMember">主語省略時の既定メンバー</label>
+                    <select id="aiDefaultMember" class="p-input" onchange="saveAiDefaultMember()"></select>
+                </div>
+                <div class="ai-mode-section ai-voice-only">
+                    <div class="ai-voice-panel">
+                        <button type="button" id="aiRecordBtn" class="alice-btn-voice" onclick="toggleAiRecording()">
+                            <span id="aiRecordIconWrap"></span>
+                            <span id="aiRecordBtnLabel">音声認識を開始</span>
+                        </button>
+                        <span id="aiVoiceHint" class="ai-voice-hint">最大60秒まで話しかけられます</span>
+                        <span id="aiVoiceStatus" class="ai-status-text" role="status" aria-live="polite"></span>
+                    </div>
+                    <div id="aiTranscriptBox" class="ai-transcript-box">
+                        <label class="form-label" for="aiTranscriptText">聞き取り結果（必要なら修正して再解析できます）</label>
+                        <textarea id="aiTranscriptText" class="p-input ai-input-textarea" rows="2" maxlength="2000"></textarea>
+                        <div class="ai-input-actions">
+                            <button type="button" id="aiReparseBtn" class="alice-btn-sub" onclick="runAiTextParse('transcript')">修正して再解析</button>
+                            <button type="button" class="alice-btn-sub" onclick="clearAiInput()">クリア</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-mode-section ai-text-only">
+                    <div>
+                        <label class="form-label" for="aiInputText">予定・締切の文章（複数件まとめて入力可 / Ctrl+Enter で解析）</label>
+                        <textarea id="aiInputText" class="p-input ai-input-textarea" rows="3" maxlength="2000"
+                            placeholder="例：再来週の火〜木は大阪出張で、月末の締切で経費精算も追加。明日13時に野津さんが本社直退"
+                            onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){ event.preventDefault(); runAiTextParse('text'); }"></textarea>
+                    </div>
+                    <div class="ai-input-actions">
+                        <button type="button" id="aiParseBtn" class="alice-btn" onclick="runAiTextParse('text')">解析する</button>
+                        <button type="button" class="alice-btn-sub" onclick="clearAiInput()">クリア</button>
+                        <span id="aiTextStatus" class="ai-status-text" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
+                <div id="aiPreviewSection" class="ai-preview-section">
+                    <div id="aiPreviewWarnings" class="import-notice"></div>
+                    <div id="aiPreviewEntriesBlock">
+                        <div class="ai-preview-group-title">
+                            <span>メンバー動静候補</span>
+                            <span id="aiPreviewModelMeta" style="font-weight: 500; color: #94a3b8;"></span>
+                        </div>
+                        <div id="aiPreviewEntries" class="ai-preview-list"></div>
+                    </div>
+                    <div id="aiPreviewDeadlinesBlock">
+                        <div class="ai-preview-group-title">
+                            <span>共有締切・行事候補</span>
+                        </div>
+                        <div id="aiPreviewDeadlines" class="ai-preview-list"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="alice-btn-sub" onclick="closeAiInputModal()">キャンセル</button>
+                <button type="button" id="aiApplyBtn" class="alice-btn" onclick="applyAiPreview()" disabled>チェックした項目を登録する（0件）</button>
+            </div>
         </div>
     </div>
 
@@ -2633,6 +2916,561 @@
                 const endMd = rangeInfo.dates[rangeInfo.dates.length - 1].slice(5).replace('-', '/');
                 persistBoard(`${rangeInfo.dates.length}日間（${startMd}〜${endMd}）をクリアしました`);
             }
+        }
+
+        /* AI音声・文章入力モーダル */
+        const AI_DEFAULT_MEMBER_STORAGE_KEY = 'stella_ai_default_member';
+        const AI_MAX_RECORD_SEC = 60;
+        const ICON_MIC_SVG = `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="21"></line><line x1="8" y1="21" x2="16" y2="21"></line></svg>`;
+        const ICON_STOP_SVG = `<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>`;
+        const ICON_TEXT_SVG = `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+        let aiInputMode = 'voice';
+        let aiPollTimer = null;
+        let aiMediaRecorder = null;
+        let aiMediaStream = null;
+        let aiAudioChunks = [];
+        let aiRecordTimer = null;
+        let aiRecordStartMs = 0;
+        let aiRecordCanceled = false;
+
+        function canUseLiveMic() {
+            return Boolean(
+                window.isSecureContext
+                && navigator.mediaDevices
+                && typeof navigator.mediaDevices.getUserMedia === 'function'
+                && typeof MediaRecorder !== 'undefined'
+            );
+        }
+
+        function formatSecClock(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const mm = String(Math.floor(s / 60)).padStart(2, '0');
+            const ss = String(s % 60).padStart(2, '0');
+            return `${mm}:${ss}`;
+        }
+
+        function updateAiVoiceCapabilitiesUi() {
+            const recBtn = document.getElementById('aiRecordBtn');
+            const hintEl = document.getElementById('aiVoiceHint');
+            if (!recBtn || !hintEl) return;
+            if (aiMediaRecorder && aiMediaRecorder.state === 'recording') return;
+            if (canUseLiveMic()) {
+                recBtn.disabled = false;
+                hintEl.className = 'ai-voice-hint';
+                hintEl.textContent = '最大60秒まで話しかけられます';
+            } else {
+                recBtn.disabled = true;
+                hintEl.className = 'ai-voice-hint';
+                hintEl.textContent = 'マイク録音はHTTPS接続（または localhost）で利用できます';
+            }
+        }
+
+        function setAiRecordIcon(isRecording) {
+            const wrap = document.getElementById('aiRecordIconWrap');
+            if (wrap) {
+                wrap.innerHTML = isRecording ? ICON_STOP_SVG : ICON_MIC_SVG;
+            }
+        }
+
+        function setAiControlsBusy(isBusy) {
+            const parseBtn = document.getElementById('aiParseBtn');
+            const reparseBtn = document.getElementById('aiReparseBtn');
+            const recBtn = document.getElementById('aiRecordBtn');
+            if (parseBtn) parseBtn.disabled = isBusy;
+            if (reparseBtn) reparseBtn.disabled = isBusy;
+            if (recBtn) {
+                if (isBusy) {
+                    recBtn.disabled = true;
+                } else {
+                    updateAiVoiceCapabilitiesUi();
+                }
+            }
+        }
+
+        function pickSupportedAudioMimeType() {
+            if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+                return '';
+            }
+            const candidates = [
+                'audio/webm;codecs=opus',
+                'audio/webm',
+                'audio/mp4',
+                'audio/ogg;codecs=opus',
+            ];
+            return candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+        }
+
+        function stopAiRecordingCleanup(cancelOnly = false) {
+            if (aiRecordTimer) {
+                clearInterval(aiRecordTimer);
+                aiRecordTimer = null;
+            }
+            if (cancelOnly) {
+                aiRecordCanceled = true;
+            }
+            if (aiMediaRecorder && aiMediaRecorder.state !== 'inactive') {
+                try {
+                    aiMediaRecorder.stop();
+                } catch (_) {}
+            }
+            if (aiMediaStream) {
+                aiMediaStream.getTracks().forEach(t => {
+                    try { t.stop(); } catch (_) {}
+                });
+                aiMediaStream = null;
+            }
+            aiMediaRecorder = null;
+            const recBtn = document.getElementById('aiRecordBtn');
+            const labelEl = document.getElementById('aiRecordBtnLabel');
+            if (recBtn) recBtn.classList.remove('recording');
+            setAiRecordIcon(false);
+            if (labelEl) labelEl.textContent = '音声認識を開始';
+            updateAiVoiceCapabilitiesUi();
+        }
+
+        function populateAiDefaultMemberSelect() {
+            const sel = document.getElementById('aiDefaultMember');
+            if (!sel) return;
+            const saved = localStorage.getItem(AI_DEFAULT_MEMBER_STORAGE_KEY) || '';
+            const members = boardState.members || [];
+            sel.innerHTML = members.map(m =>
+                `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.title ? ' (' + escapeHtml(m.title) + ')' : ''}</option>`
+            ).join('');
+            if (members.some(m => m.id === saved)) {
+                sel.value = saved;
+            } else if (members.length > 0) {
+                sel.value = members[0].id;
+            }
+        }
+
+        function saveAiDefaultMember() {
+            const sel = document.getElementById('aiDefaultMember');
+            if (sel && sel.value) {
+                localStorage.setItem(AI_DEFAULT_MEMBER_STORAGE_KEY, sel.value);
+            }
+        }
+
+        function setAiStatus(msg, isError = false) {
+            const targetId = aiInputMode === 'voice' ? 'aiVoiceStatus' : 'aiTextStatus';
+            const el = document.getElementById(targetId);
+            if (!el) return;
+            el.textContent = msg || '';
+            el.className = 'ai-status-text' + (isError ? ' error' : '');
+        }
+
+        function stopAiPoll() {
+            if (aiPollTimer) {
+                clearTimeout(aiPollTimer);
+                aiPollTimer = null;
+            }
+        }
+
+        function resetAiPreviewUi() {
+            document.getElementById('aiPreviewEntries').innerHTML = '';
+            document.getElementById('aiPreviewDeadlines').innerHTML = '';
+            document.getElementById('aiPreviewWarnings').className = 'import-notice';
+            document.getElementById('aiPreviewWarnings').innerHTML = '';
+            document.getElementById('aiPreviewSection').classList.remove('show');
+            document.getElementById('aiTranscriptBox').classList.remove('show');
+            document.getElementById('aiTranscriptText').value = '';
+            updateAiApplyCount();
+        }
+
+        function openAiInputModal(mode = 'voice') {
+            closePalette();
+            stopAiPoll();
+            stopAiRecordingCleanup(true);
+
+            const resolvedMode = mode === 'text' ? 'text' : 'voice';
+            if (aiInputMode !== resolvedMode) {
+                resetAiPreviewUi();
+            }
+            aiInputMode = resolvedMode;
+
+            const modal = document.getElementById('aiInputModal');
+            modal.dataset.mode = resolvedMode;
+
+            const titleEl = document.getElementById('aiModalTitle');
+            if (titleEl) {
+                titleEl.innerHTML = resolvedMode === 'voice'
+                    ? `${ICON_MIC_SVG}<span>音声で入力</span>`
+                    : `${ICON_TEXT_SVG}<span>文章で入力</span>`;
+            }
+
+            populateAiDefaultMemberSelect();
+            setAiRecordIcon(false);
+            const vStatus = document.getElementById('aiVoiceStatus');
+            const tStatus = document.getElementById('aiTextStatus');
+            if (vStatus) vStatus.textContent = '';
+            if (tStatus) tStatus.textContent = '';
+            setAiControlsBusy(false);
+            updateAiVoiceCapabilitiesUi();
+
+            modal.classList.add('open');
+            if (resolvedMode === 'text') {
+                setTimeout(() => {
+                    const ta = document.getElementById('aiInputText');
+                    if (ta) ta.focus();
+                }, 40);
+            }
+        }
+
+        function closeAiInputModal() {
+            stopAiPoll();
+            stopAiRecordingCleanup(true);
+            setAiControlsBusy(false);
+            document.getElementById('aiInputModal').classList.remove('open');
+        }
+
+        function clearAiInput() {
+            stopAiPoll();
+            stopAiRecordingCleanup(true);
+            setAiControlsBusy(false);
+            if (aiInputMode === 'text') {
+                document.getElementById('aiInputText').value = '';
+            }
+            resetAiPreviewUi();
+            setAiStatus('');
+        }
+
+        function updateAiApplyCount() {
+            const checkedEntries = document.querySelectorAll('#aiPreviewEntries .ai-row-check:checked').length;
+            const checkedDls = document.querySelectorAll('#aiPreviewDeadlines .ai-dl-check:checked').length;
+            const total = checkedEntries + checkedDls;
+            const btn = document.getElementById('aiApplyBtn');
+            if (btn) {
+                btn.disabled = total === 0;
+                btn.textContent = `チェックした項目を登録する（${total}件）`;
+            }
+        }
+
+        function buildMemberOptionsHtml(selectedId) {
+            return (boardState.members || []).map(m =>
+                `<option value="${escapeHtml(m.id)}"${m.id === selectedId ? ' selected' : ''}>${escapeHtml(m.name)}</option>`
+            ).join('');
+        }
+
+        function buildStatusOptionsHtml(selectedCode) {
+            return Object.keys(STATUS_MAP).map(code =>
+                `<option value="${escapeHtml(code)}"${code === selectedCode ? ' selected' : ''}>${escapeHtml(STATUS_MAP[code].label)}</option>`
+            ).join('');
+        }
+
+        function renderAiPreview(result) {
+            const entries = Array.isArray(result.entries) ? result.entries : [];
+            const deadlines = Array.isArray(result.deadlines) ? result.deadlines : [];
+            const warnings = Array.isArray(result.warnings) ? result.warnings : [];
+
+            const warnEl = document.getElementById('aiPreviewWarnings');
+            if (warnings.length > 0) {
+                warnEl.className = 'import-notice show';
+                warnEl.innerHTML = warnings.map(w => `<div class="import-notice-warn">・${escapeHtml(w)}</div>`).join('');
+            } else {
+                warnEl.className = 'import-notice';
+                warnEl.innerHTML = '';
+            }
+
+            const metaEl = document.getElementById('aiPreviewModelMeta');
+            if (metaEl) {
+                const sec = typeof result.elapsedSec === 'number' ? `${result.elapsedSec}秒` : '';
+                metaEl.textContent = [result.model || '', sec].filter(Boolean).join(' / ');
+            }
+
+            const entriesBox = document.getElementById('aiPreviewEntries');
+            if (entries.length === 0) {
+                entriesBox.innerHTML = '<div class="ai-preview-empty">メンバー動静の候補はありません</div>';
+            } else {
+                entriesBox.innerHTML = entries.map((item) => `
+                    <div class="ai-preview-row">
+                        <input type="checkbox" class="ai-row-check" checked onchange="updateAiApplyCount()">
+                        <select class="p-input ai-row-member">${buildMemberOptionsHtml(item.memberId || '')}</select>
+                        <input type="date" class="p-input ai-row-date" value="${escapeHtml(item.date || '')}">
+                        <select class="p-input ai-row-code">${buildStatusOptionsHtml(item.code || 'OUTING')}</select>
+                        <input type="text" class="p-input ai-row-time" maxlength="24" placeholder="時刻" value="${escapeHtml(item.time || '')}">
+                        <input type="text" class="p-input ai-row-place" maxlength="80" placeholder="場所・補足" value="${escapeHtml(item.place || '')}">
+                    </div>
+                `).join('');
+            }
+
+            const dlBox = document.getElementById('aiPreviewDeadlines');
+            if (deadlines.length === 0) {
+                dlBox.innerHTML = '<div class="ai-preview-empty">共有締切・行事の候補はありません</div>';
+            } else {
+                dlBox.innerHTML = deadlines.map((item) => `
+                    <div class="ai-preview-dl-row">
+                        <input type="checkbox" class="ai-dl-check" checked onchange="updateAiApplyCount()">
+                        <input type="date" class="p-input ai-dl-date" value="${escapeHtml(item.date || '')}">
+                        <input type="text" class="p-input ai-dl-title" maxlength="120" placeholder="締切・行事タイトル" value="${escapeHtml(item.title || '')}">
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('aiPreviewSection').classList.add('show');
+            updateAiApplyCount();
+        }
+
+        async function toggleAiRecording() {
+            if (aiMediaRecorder && aiMediaRecorder.state === 'recording') {
+                aiRecordCanceled = false;
+                try {
+                    aiMediaRecorder.stop();
+                } catch (_) {
+                    stopAiRecordingCleanup(true);
+                }
+                return;
+            }
+            if (!canUseLiveMic()) {
+                updateAiVoiceCapabilitiesUi();
+                setAiStatus('この接続（非HTTPS）ではブラウザのマイクを利用できません。HTTPS または localhost から開いてください。', true);
+                return;
+            }
+
+            stopAiPoll();
+            aiRecordCanceled = false;
+            aiAudioChunks = [];
+
+            let stream;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } catch (err) {
+                setAiStatus(`マイク利用が許可されませんでした: ${err.message || err.name}`, true);
+                return;
+            }
+
+            const mimeType = pickSupportedAudioMimeType();
+            let recorder;
+            try {
+                recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+            } catch (err) {
+                stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+                setAiStatus(`録音の初期化に失敗しました: ${err.message}`, true);
+                return;
+            }
+
+            aiMediaStream = stream;
+            aiMediaRecorder = recorder;
+            aiRecordStartMs = Date.now();
+
+            recorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) {
+                    aiAudioChunks.push(ev.data);
+                }
+            };
+
+            recorder.onstop = () => {
+                const chunks = aiAudioChunks.slice();
+                const canceled = aiRecordCanceled;
+                const usedMime = recorder.mimeType || mimeType || 'audio/webm';
+                stopAiRecordingCleanup(false);
+                if (canceled || chunks.length === 0) {
+                    return;
+                }
+                const blob = new Blob(chunks, { type: usedMime });
+                const ext = usedMime.includes('mp4') ? 'm4a' : (usedMime.includes('ogg') ? 'ogg' : 'webm');
+                uploadAiAudioBlob(blob, `recording.${ext}`);
+            };
+
+            const recBtn = document.getElementById('aiRecordBtn');
+            const labelEl = document.getElementById('aiRecordBtnLabel');
+            const hintEl = document.getElementById('aiVoiceHint');
+            const parseBtn = document.getElementById('aiParseBtn');
+            if (parseBtn) parseBtn.disabled = true;
+            if (recBtn) recBtn.classList.add('recording');
+            setAiRecordIcon(true);
+            if (labelEl) labelEl.textContent = '録音停止して解析';
+            if (hintEl) {
+                hintEl.className = 'ai-voice-hint recording';
+                hintEl.textContent = `録音中 00:00 / ${formatSecClock(AI_MAX_RECORD_SEC)}`;
+            }
+            setAiStatus('話しかけてください（終わったら「録音停止して解析」）');
+
+            aiRecordTimer = setInterval(() => {
+                const elapsedSec = (Date.now() - aiRecordStartMs) / 1000;
+                if (hintEl) {
+                    hintEl.textContent = `録音中 ${formatSecClock(elapsedSec)} / ${formatSecClock(AI_MAX_RECORD_SEC)}`;
+                }
+                if (elapsedSec >= AI_MAX_RECORD_SEC && aiMediaRecorder && aiMediaRecorder.state === 'recording') {
+                    aiRecordCanceled = false;
+                    aiMediaRecorder.stop();
+                }
+            }, 200);
+
+            recorder.start(250);
+        }
+
+        async function uploadAiAudioBlob(blob, filename) {
+            const defaultMemberId = document.getElementById('aiDefaultMember').value || '';
+            saveAiDefaultMember();
+
+            stopAiPoll();
+            setAiControlsBusy(true);
+            setAiStatus('音声をアップロードして解析しています...');
+
+            const form = new FormData();
+            form.append('file', blob, filename || 'recording.webm');
+            form.append('defaultMemberId', defaultMemberId);
+
+            try {
+                const res = await fetch('/stella/api/ai-input/parse-audio', {
+                    method: 'POST',
+                    body: form
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.detail || `HTTP ${res.status}`);
+                }
+                if (!data.jobId) {
+                    throw new Error('ジョブIDが返却されませんでした');
+                }
+                pollAiJob(data.jobId);
+            } catch (err) {
+                setAiControlsBusy(false);
+                setAiStatus(`エラー: ${err.message}`, true);
+            }
+        }
+
+        async function runAiTextParse(source = 'text') {
+            const inputId = source === 'transcript' ? 'aiTranscriptText' : 'aiInputText';
+            const text = (document.getElementById(inputId).value || '').trim();
+            if (!text) {
+                setAiStatus('文章を入力してください', true);
+                return;
+            }
+            const defaultMemberId = document.getElementById('aiDefaultMember').value || '';
+            saveAiDefaultMember();
+
+            stopAiPoll();
+            setAiControlsBusy(true);
+            setAiStatus('解析ジョブを開始しています...');
+
+            try {
+                const res = await fetch('/stella/api/ai-input/parse-text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, defaultMemberId })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(data.detail || `HTTP ${res.status}`);
+                }
+                if (!data.jobId) {
+                    throw new Error('ジョブIDが返却されませんでした');
+                }
+                pollAiJob(data.jobId);
+            } catch (err) {
+                setAiControlsBusy(false);
+                setAiStatus(`エラー: ${err.message}`, true);
+            }
+        }
+
+        async function pollAiJob(jobId) {
+            try {
+                const res = await fetch(`/stella/api/ai-input/jobs/${encodeURIComponent(jobId)}`);
+                const job = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    throw new Error(job.detail || `HTTP ${res.status}`);
+                }
+                if (job.status === 'done') {
+                    setAiControlsBusy(false);
+                    const result = job.result || {};
+                    if (aiInputMode === 'voice' && typeof result.transcript === 'string') {
+                        const t = result.transcript.trim();
+                        if (t) {
+                            document.getElementById('aiTranscriptText').value = t;
+                            document.getElementById('aiTranscriptBox').classList.add('show');
+                        }
+                    }
+                    setAiStatus('抽出完了（内容を確認して登録してください）');
+                    renderAiPreview(result);
+                    return;
+                }
+                if (job.status === 'error') {
+                    setAiControlsBusy(false);
+                    setAiStatus(`解析失敗: ${job.error || '不明なエラー'}`, true);
+                    return;
+                }
+                setAiStatus(job.progressText || '解析中...');
+                aiPollTimer = setTimeout(() => pollAiJob(jobId), 600);
+            } catch (err) {
+                setAiControlsBusy(false);
+                setAiStatus(`通信エラー: ${err.message}`, true);
+            }
+        }
+
+        async function applyAiPreview() {
+            const nowTs = Date.now();
+            let added = 0;
+            let skippedDup = 0;
+            let idx = 0;
+
+            const entryRows = document.querySelectorAll('#aiPreviewEntries .ai-preview-row');
+            entryRows.forEach((row) => {
+                const checked = row.querySelector('.ai-row-check')?.checked;
+                if (!checked) return;
+                const memberId = row.querySelector('.ai-row-member')?.value || '';
+                const dateStr = row.querySelector('.ai-row-date')?.value || '';
+                const code = row.querySelector('.ai-row-code')?.value || 'OUTING';
+                const time = (row.querySelector('.ai-row-time')?.value || '').trim();
+                const place = (row.querySelector('.ai-row-place')?.value || '').trim();
+                if (!memberId || !dateStr) return;
+
+                const key = `${memberId}_${dateStr}`;
+                if (!Array.isArray(boardState.cellEntries[key])) {
+                    boardState.cellEntries[key] = [];
+                }
+                const dup = boardState.cellEntries[key].some(e =>
+                    e.code === code && (e.time || '') === time && (e.place || '') === place
+                );
+                if (dup) {
+                    skippedDup++;
+                    return;
+                }
+                idx++;
+                boardState.cellEntries[key].push({
+                    id: `ai_${nowTs}_${idx}`,
+                    code,
+                    time,
+                    place
+                });
+                added++;
+            });
+
+            const dlRows = document.querySelectorAll('#aiPreviewDeadlines .ai-preview-dl-row');
+            dlRows.forEach((row) => {
+                const checked = row.querySelector('.ai-dl-check')?.checked;
+                if (!checked) return;
+                const dateStr = row.querySelector('.ai-dl-date')?.value || '';
+                const title = (row.querySelector('.ai-dl-title')?.value || '').trim();
+                if (!dateStr || !title) return;
+
+                const dup = (boardState.deadlines || []).some(d =>
+                    d.date === dateStr && (d.title || '').trim() === title
+                );
+                if (dup) {
+                    skippedDup++;
+                    return;
+                }
+                idx++;
+                boardState.deadlines.push({
+                    id: `dl_ai_${nowTs}_${idx}`,
+                    date: dateStr,
+                    title,
+                    done: false
+                });
+                added++;
+            });
+
+            if (added === 0) {
+                if (skippedDup > 0) {
+                    closeAiInputModal();
+                    showToast('すべて登録済みの内容でした');
+                }
+                return;
+            }
+
+            closeAiInputModal();
+            const suffix = skippedDup > 0 ? `（重複${skippedDup}件スキップ）` : '';
+            await persistBoard(`${added}件を登録しました${suffix}`);
         }
 
         /* 締切モーダル */
@@ -3587,6 +4425,7 @@
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closePalette();
+                closeAiInputModal();
                 closeDeadlineModal();
                 closeSettingsModal();
             }
@@ -3595,6 +4434,7 @@
         fetchBoard(false);
         setInterval(() => {
             const busy = document.getElementById('quickPalette').classList.contains('open')
+                || document.getElementById('aiInputModal').classList.contains('open')
                 || document.getElementById('deadlineModal').classList.contains('open')
                 || document.getElementById('settingsModal').classList.contains('open');
             if (!busy) fetchBoard(false);
